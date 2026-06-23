@@ -1,0 +1,4046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gia Tue | A Twilight Story</title>
+
+    <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=JetBrains+Mono:wght@300;400&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+    <style>
+        :root {
+            /* TWILIGHT COLOR PALETTE */
+            --c-void: #03040b;       /* Deepest Black */
+            --c-deep: #080c1a;       /* Space Navy */
+            --c-twilight: #101830;   /* Twilight Blue */
+            --c-dusk: #1a2542;       /* Dusk Purple/Green blend */
+            
+            /* MOON & STARS */
+            --c-moon: #fef4b3;       /* Pale Yellow Moon */
+            --c-moon-glow: rgba(254, 244, 179, 0.25);
+            --c-accent: #8ba3f7;     /* Heavenly Blue Accent */
+            --c-accent-glow: rgba(139, 163, 247, 0.4);
+            
+            /* TYPOGRAPHY COLORS */
+            --t-main: #f8fafc;       /* Off-white text */
+            --t-muted: #94a3b8;      /* Slate gray text */
+            
+            /* GLASSMORPHISM */
+            --glass-bg: rgba(16, 24, 48, 0.45);
+            --glass-border: rgba(139, 163, 247, 0.15);
+            
+            /* LAYOUT */
+            --w-max: 1100px;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+
+        html { 
+            scroll-behavior: smooth; 
+        }
+
+        body { 
+            background-color: var(--c-void); 
+            color: var(--t-main); 
+            font-family: 'SF Pro Display', -apple-system, sans-serif; 
+            overflow-x: hidden; 
+            line-height: 1.6; 
+        }
+
+        /* CUSTOM SCROLLBAR FOR TWILIGHT THEME */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--c-void); }
+        ::-webkit-scrollbar-thumb { background: var(--c-twilight); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--c-accent); }
+
+        /* REUSABLE UTILITIES */
+        .container { 
+            max-width: var(--w-max); 
+            margin: 0 auto; 
+            padding: 0 20px; 
+            position: relative; 
+            z-index: 2; 
+        }
+        
+        .hidden-layer { 
+            opacity: 0; 
+            pointer-events: none; 
+            display: none !important; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="universe-bg">
+        <div class="crescent-moon"></div>
+        <div id="starfield"></div>
+        <div class="film-noise"></div>
+    </div>
+
+    <style>
+        #universe-bg {
+            position: fixed; 
+            inset: 0; 
+            z-index: -10; 
+            background: linear-gradient(180deg, var(--c-void) 0%, var(--c-deep) 40%, var(--c-twilight) 80%, var(--c-dusk) 100%);
+            overflow: hidden;
+        }
+
+        /* The Crescent Moon (Pure CSS) */
+        .crescent-moon {
+            position: absolute; 
+            top: 15%; 
+            right: 15%; 
+            width: 140px; 
+            height: 140px; 
+            border-radius: 50%;
+            /* Using inset shadow to carve out the crescent shape */
+            box-shadow: inset 20px -20px 0 0 var(--c-moon);
+            filter: drop-shadow(0 0 40px var(--c-moon-glow));
+            animation: moonFloat 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes moonFloat {
+            0% { transform: translateY(0) rotate(15deg); }
+            100% { transform: translateY(25px) rotate(25deg); }
+        }
+
+        /* Star Styling */
+        .star { 
+            position: absolute; 
+            background: #fff; 
+            border-radius: 50%; 
+            opacity: 0; 
+            animation: twinkle var(--star-dur) ease-in-out infinite; 
+        }
+
+        @keyframes twinkle { 
+            50% { opacity: var(--star-op); transform: scale(1.2); box-shadow: 0 0 6px #fff; } 
+        }
+
+        /* Cinematic Noise Layer */
+        .film-noise {
+            position: absolute; 
+            inset: 0; 
+            background: url('https://grainy-gradients.vercel.app/noise.svg'); 
+            opacity: 0.05; 
+            pointer-events: none; 
+        }
+    </style>
+
+    <script>
+        // Generate Starfield dynamically
+        const starfield = document.getElementById('starfield');
+        const starCount = 120; // High density for twilight
+        
+        for(let i = 0; i < starCount; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            
+            // Random positions
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            
+            // Random sizes (1px to 3px)
+            star.style.width = Math.random() * 2 + 1 + 'px';
+            star.style.height = star.style.width;
+            
+            // Random animation durations and peak opacity
+            star.style.setProperty('--star-dur', (Math.random() * 4 + 2) + 's');
+            star.style.setProperty('--star-op', Math.random() * 0.8 + 0.2);
+            
+            // Random animation delay so they don't blink together
+            star.style.animationDelay = (Math.random() * 5) + 's';
+            
+            starfield.appendChild(star);
+        }
+    </script>
+
+    <audio id="global-audio" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <section id="boot-screen">
+        <div class="terminal-box" id="terminal-text"></div>
+        <div class="progress-container">
+            <div class="progress-bar" id="boot-progress"></div>
+        </div>
+        <div class="system-status">SYSTEM INITIALIZING...</div>
+    </section>
+
+    <style>
+        #boot-screen { 
+            position: fixed; 
+            inset: 0; 
+            background: #010205; 
+            z-index: 10000; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            font-family: 'JetBrains Mono', monospace; 
+        }
+
+        .terminal-box { 
+            width: 380px; 
+            font-size: 0.85rem; 
+            color: var(--c-accent); 
+            margin-bottom: 25px; 
+            min-height: 180px; 
+            text-shadow: 0 0 5px var(--c-accent-glow);
+        }
+
+        .terminal-line { 
+            margin-bottom: 8px; 
+            opacity: 0; 
+            animation: typeText 0.1s forwards; 
+        }
+
+        @keyframes typeText { to { opacity: 1; } }
+
+        .progress-container { 
+            width: 380px; 
+            height: 3px; 
+            background: #111526; 
+            border-radius: 4px; 
+            overflow: hidden; 
+        }
+
+        .progress-bar { 
+            height: 100%; 
+            background: var(--c-accent); 
+            width: 0%; 
+            transition: width 0.2s ease-out; 
+            box-shadow: 0 0 15px var(--c-accent); 
+        }
+
+        .system-status { 
+            margin-top: 15px; 
+            color: #475569; 
+            font-size: 0.75rem; 
+            letter-spacing: 3px; 
+        }
+    </style>
+
+    <script>
+        // Boot Sequence Logic
+        const bootLines = [
+            "> Establishing secure connection...", 
+            "> User verified: Will", 
+            "> Target locked: Gia Tue", 
+            "> Loading twilight_theme.css...", 
+            "> Decrypting memories...", 
+            "> Bypassing security protocols...",
+            "> ACCESS GRANTED."
+        ];
+        
+        const termBox = document.getElementById('terminal-text');
+        const bootBar = document.getElementById('boot-progress');
+        let bootIndex = 0;
+        
+        function executeBoot(){
+            if(bootIndex < bootLines.length){
+                let newLine = document.createElement('div');
+                newLine.className = 'terminal-line';
+                newLine.innerText = bootLines[bootIndex];
+                termBox.appendChild(newLine);
+                
+                // Update progress bar
+                let percent = ((bootIndex + 1) / bootLines.length) * 100;
+                bootBar.style.width = percent + '%';
+                
+                bootIndex++; 
+                // Random typing delay between 200ms and 500ms
+                setTimeout(executeBoot, Math.random() * 300 + 200);
+            } else {
+                // Boot finished, trigger gate
+                setTimeout(triggerGate, 1000);
+            }
+        }
+        
+        // Start boot sequence immediately
+        window.addEventListener('load', executeBoot);
+    </script>
+
+    <section id="gate-screen" class="hidden-layer">
+        <div class="gate-wrapper">
+            
+            <div class="english-title">
+                <div class="word">
+                    <span class="char" data-char="F">F</span>
+                    <span class="char" data-char="O">O</span>
+                    <span class="char" data-char="R">R</span>
+                </div>
+                <div class="word">
+                    <span class="char" data-char="Y">Y</span>
+                    <span class="char" data-char="O">O</span>
+                    <span class="char" data-char="U">U</span>
+                </div>
+            </div>
+            
+            <div class="vietnamese-subtitle">
+                <div class="line-decorator"></div>
+                <span>( Gửi tới Gia Tuệ )</span>
+                <div class="line-decorator"></div>
+            </div>
+            
+            <button class="unlock-btn" onclick="openWorld()">
+                <i class="fas fa-key btn-icon"></i>
+                <span class="btn-main-text">OPEN</span>
+                <span class="btn-sub-text">( Em ấn vào đi )</span>
+            </button>
+
+        </div>
+    </section>
+
+    <style>
+        #gate-screen { 
+            position: fixed; 
+            inset: 0; 
+            z-index: 9000; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            perspective: 1200px; 
+            background: transparent; 
+            transition: transform 1.5s cubic-bezier(0.7, 0, 0.3, 1), opacity 1.2s ease;
+        }
+
+        .gate-wrapper { 
+            text-align: center; 
+            transform-style: preserve-3d; 
+        }
+        
+        /* Fixed FOR YOU text to prevent layout breaks */
+        .english-title { 
+            font-family: 'Cinzel', serif; 
+            font-size: 4.5rem; 
+            font-weight: 600; 
+            letter-spacing: 12px; 
+            display: flex; 
+            gap: 40px; /* Space between FOR and YOU */
+            justify-content: center; 
+            margin-left: 12px; /* Offset for letter-spacing */
+        }
+
+        .english-title .word {
+            display: flex;
+        }
+
+        .english-title .char { 
+            color: transparent; 
+            -webkit-text-stroke: 1px rgba(255,255,255,0.4); 
+            opacity: 0; 
+            transform: translateY(40px) rotateX(30deg); 
+            transition: all 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); 
+            position: relative;
+        }
+
+        /* Active animations injected via JS class */
+        .gate-active .english-title .char { 
+            opacity: 1; 
+            transform: translateY(0) rotateX(0); 
+            text-shadow: 0 0 40px var(--c-moon-glow); 
+        }
+
+        .gate-active .english-title .char::before { 
+            content: attr(data-char); 
+            position: absolute; 
+            inset: 0; 
+            background: linear-gradient(180deg, #ffffff 0%, #aabaf0 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            opacity: 0.9; 
+        }
+        
+        /* Staggered delay for each character */
+        .char:nth-child(1) { transition-delay: 0.1s; }
+        .char:nth-child(2) { transition-delay: 0.2s; }
+        .char:nth-child(3) { transition-delay: 0.3s; }
+
+        .vietnamese-subtitle { 
+            margin: 25px 0 60px 0; 
+            opacity: 0; 
+            transform: scale(0.9); 
+            transition: all 1s ease 0.8s; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 20px; 
+            color: var(--t-muted); 
+            font-family: 'JetBrains Mono', monospace; 
+            text-transform: uppercase; 
+            letter-spacing: 4px; 
+            font-size: 0.9rem;
+        }
+
+        .gate-active .vietnamese-subtitle { 
+            opacity: 1; 
+            transform: scale(1); 
+        }
+
+        .line-decorator { 
+            width: 60px; 
+            height: 1px; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); 
+        }
+
+        .unlock-btn { 
+            padding: 18px 45px; 
+            background: rgba(255,255,255,0.02); 
+            border: 1px solid var(--glass-border); 
+            border-radius: 100px; 
+            color: #fff; 
+            cursor: pointer; 
+            backdrop-filter: blur(15px); 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            transition: all 0.4s ease; 
+            opacity: 0; 
+            transform: translateY(20px); 
+            margin: 0 auto;
+            outline: none;
+        }
+
+        .gate-active .unlock-btn { 
+            opacity: 1; 
+            transform: translateY(0); 
+            transition-delay: 1.2s; 
+        }
+
+        .unlock-btn:hover { 
+            background: rgba(139, 163, 247, 0.1); 
+            border-color: var(--c-accent); 
+            box-shadow: 0 0 30px var(--c-accent-glow); 
+            transform: scale(1.05); 
+        }
+
+        .btn-icon { 
+            font-size: 0.9rem; 
+            color: var(--c-accent); 
+        }
+
+        .btn-main-text {
+            font-family: 'SF Pro Display', sans-serif; 
+            letter-spacing: 3px; 
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .btn-sub-text {
+            font-family: 'SF Pro Display', sans-serif; 
+            font-size: 0.75rem; 
+            opacity: 0.5; 
+            text-transform: lowercase;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+    </style>
+
+    <script>
+        // Transition from Boot to Gate
+        function triggerGate(){
+            const bootScreen = document.getElementById('boot-screen');
+            bootScreen.style.transition = "opacity 0.8s ease";
+            bootScreen.style.opacity = '0';
+            
+            setTimeout(() => { 
+                bootScreen.style.display = 'none'; 
+                const gate = document.getElementById('gate-screen');
+                gate.classList.remove('hidden-layer');
+                
+                // Allow browser to render display:block before applying opacity transition
+                requestAnimationFrame(() => {
+                    gate.classList.add('gate-active'); 
+                });
+            }, 800);
+        }
+
+        // Unlock World (Will connect to Main Content later)
+        function openWorld(){
+            const gate = document.getElementById('gate-screen');
+            const audio = document.getElementById('global-audio');
+            
+            // Fly up animation
+            gate.style.transform = 'translateY(-100%) scale(1.1) rotateX(10deg)';
+            gate.style.opacity = '0';
+            
+            // Play Music safely
+            audio.volume = 0;
+            let playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    // Fade in audio
+                    let vol = 0;
+                    let fadeAudio = setInterval(() => {
+                        if (vol < 0.5) {
+                            vol += 0.05;
+                            audio.volume = vol;
+                        } else {
+                            clearInterval(fadeAudio);
+                        }
+                    }, 200);
+                }).catch(error => {
+                    console.log("Audio autoplay was prevented by browser.");
+                });
+            }
+
+            // Trigger next phase (Main Content - to be added in next parts)
+            setTimeout(() => {
+                gate.style.display = 'none';
+                if(typeof initMainWorld === "function") {
+                    initMainWorld();
+                } else {
+                    console.log("Main world not found yet. Ready for Part 2!");
+                }
+            }, 1200);
+        }
+    </script>
+
+    <main id="main-content" class="hidden-layer">
+        <nav id="navbar" class="twilight-nav">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    Will<span class="brand-dot">.dev</span>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="#coder-story" class="nav-item">Câu chuyện</a>
+                    <a href="#kitchen-zone" class="nav-item">Góc bếp</a>
+                    <a href="#cinema-twilight" class="nav-item">Phim ảnh</a>
+                    <a href="#travel-diary" class="nav-item">Hành trình</a>
+                </div>
+
+                <div class="nav-status">
+                    <div class="pulse-dot"></div>
+                    <span>Online for Gia Tue</span>
+                </div>
+            </div>
+        </nav>
+
+        <style>
+            .twilight-nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                padding: 25px 0;
+                z-index: 100;
+                transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+                transform: translateY(-100%); /* Ẩn ban đầu */
+            }
+
+            .twilight-nav.nav-visible {
+                transform: translateY(0);
+            }
+
+            .twilight-nav.scrolled {
+                padding: 15px 0;
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                border-bottom: 1px solid var(--glass-border);
+            }
+
+            .nav-container {
+                max-width: var(--w-max);
+                margin: 0 auto;
+                padding: 0 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .nav-brand {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 1.25rem;
+                font-weight: 700;
+                letter-spacing: -0.5px;
+            }
+
+            .brand-dot {
+                color: var(--c-accent);
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 40px;
+            }
+
+            .nav-item {
+                color: var(--t-muted);
+                text-decoration: none;
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+                transition: color 0.3s ease;
+                position: relative;
+            }
+
+            .nav-item:hover {
+                color: var(--t-main);
+            }
+
+            .nav-item::after {
+                content: '';
+                position: absolute;
+                bottom: -6px;
+                left: 0;
+                width: 0%;
+                height: 2px;
+                background: var(--c-accent);
+                transition: width 0.3s ease;
+            }
+
+            .nav-item:hover::after {
+                width: 100%;
+            }
+
+            .nav-status {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 6px 16px;
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid var(--glass-border);
+                border-radius: 50px;
+                font-size: 0.8rem;
+                color: var(--t-muted);
+                font-family: 'JetBrains Mono', monospace;
+            }
+
+            .pulse-dot {
+                width: 8px;
+                height: 8px;
+                background: var(--c-moon);
+                border-radius: 50%;
+                box-shadow: 0 0 10px var(--c-moon);
+                animation: statusPulse 2s infinite;
+            }
+
+            @keyframes statusPulse {
+                0%, 100% { opacity: 0.5; transform: scale(1); }
+                50% { opacity: 1; transform: scale(1.3); box-shadow: 0 0 15px var(--c-moon); }
+            }
+
+            @media (max-width: 768px) {
+                .nav-links, .nav-status { display: none; }
+            }
+        </style>
+
+        <section id="hero-section" class="hero-wrapper">
+            
+            <div class="hero-glow"></div>
+
+            <div class="container hero-content">
+                
+                <div data-aos="fade-down" data-aos-duration="1200">
+                    <div class="project-badge">
+                        <i class="fas fa-moon"></i>
+                        <span>Project: Twilight Love v1.0</span>
+                    </div>
+                </div>
+
+                <h1 class="hero-title" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="200">
+                    Chào buổi tối,<br>
+                    <span class="hero-name">Gia Tuệ.</span>
+                </h1>
+
+                <div data-aos="fade-up" data-aos-duration="1200" data-aos-delay="400">
+                    <p class="hero-description">
+                        Không cần một dịp kỷ niệm nào cả, hôm nay chỉ là một ngày bình thường...<br>
+                        nhưng anh muốn làm nó trở nên đặc biệt hơn một chút.<br>
+                        Chào mừng em đến với góc nhỏ được xây bằng code và 
+                        <span style="color: var(--t-main); font-weight: 500;">rất nhiều sự chân thành.</span>
+                    </p>
+                </div>
+
+                <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="800">
+                    <a href="#coder-story" class="scroll-explore-btn">
+                        <span>Khám phá ngay</span>
+                        <i class="fas fa-arrow-down btn-arrow"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="scroll-indicator-mouse">
+                <div class="mouse-outline">
+                    <div class="mouse-wheel"></div>
+                </div>
+                <div class="mouse-arrows">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+        </section>
+
+        <style>
+            .hero-wrapper {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                padding-top: 80px; /* Bù cho navbar */
+            }
+
+            .hero-glow {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 80vw;
+                height: 80vh;
+                background: radial-gradient(circle, rgba(139, 163, 247, 0.05) 0%, transparent 60%);
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            .hero-content {
+                text-align: center;
+                z-index: 2;
+            }
+
+            .project-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 8px 20px;
+                background: rgba(139, 163, 247, 0.05);
+                border: 1px solid var(--glass-border);
+                border-radius: 50px;
+                color: var(--c-accent);
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.85rem;
+                margin-bottom: 35px;
+            }
+
+            .hero-title {
+                font-size: 5.5rem;
+                font-weight: 700;
+                line-height: 1.15;
+                margin-bottom: 35px;
+                letter-spacing: -2px;
+            }
+
+            .hero-name {
+                font-family: 'Playfair Display', serif;
+                font-style: italic;
+                background: linear-gradient(to right, #ffffff 20%, var(--c-accent) 80%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                padding-right: 10px; /* Tránh bị cắt viền italic */
+            }
+
+            .hero-description {
+                font-size: 1.25rem;
+                color: var(--t-muted);
+                font-weight: 300;
+                max-width: 700px;
+                margin: 0 auto 50px auto;
+                line-height: 1.8;
+            }
+
+            .scroll-explore-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 12px;
+                padding: 18px 45px;
+                background: var(--t-main);
+                color: var(--c-void);
+                border-radius: 100px;
+                font-weight: 600;
+                font-size: 1.05rem;
+                text-decoration: none;
+                transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            }
+
+            .scroll-explore-btn:hover {
+                transform: translateY(-5px);
+                background: var(--c-accent);
+                color: #fff;
+                box-shadow: 0 15px 35px var(--c-accent-glow);
+            }
+
+            .btn-arrow {
+                font-size: 0.85rem;
+                transition: transform 0.3s ease;
+            }
+
+            .scroll-explore-btn:hover .btn-arrow {
+                transform: translateY(3px);
+            }
+
+            /* Scroll Mouse Down Indicator */
+            .scroll-indicator-mouse {
+                position: absolute;
+                bottom: 40px;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                opacity: 0.6;
+                z-index: 2;
+            }
+
+            .mouse-outline {
+                width: 26px;
+                height: 42px;
+                border: 2px solid var(--t-muted);
+                border-radius: 20px;
+                position: relative;
+            }
+
+            .mouse-wheel {
+                width: 4px;
+                height: 8px;
+                background: var(--t-muted);
+                border-radius: 2px;
+                position: absolute;
+                top: 6px;
+                left: 50%;
+                transform: translateX(-50%);
+                animation: scrollDrop 2s infinite;
+            }
+
+            @keyframes scrollDrop {
+                0% { top: 6px; opacity: 1; }
+                100% { top: 20px; opacity: 0; }
+            }
+
+            .mouse-arrows span {
+                display: block;
+                width: 10px;
+                height: 10px;
+                border-bottom: 2px solid var(--t-muted);
+                border-right: 2px solid var(--t-muted);
+                transform: rotate(45deg);
+                margin: -4px;
+                animation: arrowDrop 2s infinite;
+            }
+
+            .mouse-arrows span:nth-child(2) { animation-delay: -0.2s; }
+            .mouse-arrows span:nth-child(3) { animation-delay: -0.4s; }
+
+            @keyframes arrowDrop {
+                0% { opacity: 0; transform: rotate(45deg) translate(-5px, -5px); }
+                50% { opacity: 1; }
+                100% { opacity: 0; transform: rotate(45deg) translate(5px, 5px); }
+            }
+
+            @media (max-width: 768px) {
+                .hero-title { font-size: 3.8rem; }
+                .hero-description { font-size: 1.1rem; padding: 0 20px; }
+            }
+        </style>
+
+        <script>
+            // Hàm này được gọi ở Phần 1 (sau khi ấn nút OPEN)
+            function initMainWorld() {
+                const mainContent = document.getElementById('main-content');
+                const navBar = document.getElementById('navbar');
+
+                // Xóa class ẩn và thêm hiệu ứng fade-in
+                mainContent.classList.remove('hidden-layer');
+                mainContent.style.transition = "opacity 1.5s ease";
+                
+                // Kích hoạt ngay lập tức
+                requestAnimationFrame(() => {
+                    mainContent.style.opacity = '1';
+                    
+                    // Thả navbar xuống
+                    setTimeout(() => {
+                        navBar.classList.add('nav-visible');
+                    }, 500);
+
+                    // Khởi tạo thư viện cuộn AOS
+                    if (typeof AOS !== 'undefined') {
+                        AOS.init({
+                            duration: 1000,
+                            easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)',
+                            once: true,
+                            offset: 50
+                        });
+                    }
+                });
+            }
+
+            // Xử lý hiệu ứng Navbar khi cuộn trang
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+        </script>
+        <section id="coder-story" class="section-pad" style="position: relative; z-index: 2;">
+            
+            <div class="binary-overlay-text">
+            </div>
+
+            <div class="container">
+                <div class="coder-grid-layout">
+                    
+                    <div class="coder-narrative" data-aos="fade-right" data-aos-duration="1200">
+                        
+                        <div class="tag">
+                            <i class="fas fa-terminal"></i>
+                            <span>Console.log("Hello World");</span>
+                        </div>
+
+                        <h2 class="coder-main-heading">
+                            Khi ngôn từ hữu hạn,<br>
+                            <span class="gradient-text-twilight">Anh để những dòng Code lên tiếng.</span>
+                        </h2>
+
+                        <div class="coder-biography-text">
+                            <p>
+                                Đối với anh, lập trình ban đầu chỉ là những dòng lệnh khô khan, những thuật toán logic phức tạp trên màn hình máy tính. Nhưng rồi anh nhận ra, code cũng là một loại ngôn ngữ — thứ ngôn ngữ có thể xây dựng nên một không gian riêng biệt, không chịu sự giới hạn của khoảng cách hay thời gian.
+                            </p>
+                            <p>
+                                Thay vì chọn một món quà có thể dễ dàng tìm thấy ở bất cứ đâu, anh muốn thử thách bản thân bằng cách tự gõ từng dòng lệnh, cân chỉnh từng pixel màu sắc để tạo nên một "hộp ký ức" kỹ thuật số dành riêng cho Gia Tuệ. 
+                            </p>
+                            <p>
+                                Trang web này giống như một thế giới chạng vạng thu nhỏ. Từng hiệu ứng chuyển động mượt mà, từng luồng sáng bao quanh đều được anh lập trình để mang lại cảm giác bình yên nhất khi em ghé thăm.
+                            </p>
+                            
+                            <div class="coder-motto">
+                                <i class="fas fa-quote-left quote-accent"></i>
+                                <span>"Có những điều không thể gửi qua tin nhắn, không thể nói hết bằng lời. Anh gói gọn tất cả vào đây."</span>
+                            </div>
+                        </div>
+
+                        <div class="development-icons">
+                            <i class="fab fa-html5" title="HyperText Markup Language"></i>
+                            <i class="fab fa-css3-alt" title="Cascading Style Sheets"></i>
+                            <i class="fab fa-js" title="JavaScript Engine"></i>
+                            <i class="fab fa-git-alt" title="Version Control System"></i>
+                        </div>
+
+                    </div>
+
+                    <div class="ide-simulation-wrapper" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+                        <div class="ide-window">
+                            
+                            <div class="ide-top-bar">
+                                <div class="window-dot-group">
+                                    <div class="window-dot w-close"></div>
+                                    <div class="window-dot w-minimize"></div>
+                                    <div class="window-dot w-maximize"></div>
+                                </div>
+                                <div class="ide-tab-active">
+                                    <i class="fab fa-js tab-js-icon"></i>
+                                    <span>twilight_story.js</span>
+                                </div>
+                            </div>
+
+                            <div class="ide-editor-body">
+                                <div class="ide-line-numbers">
+                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span>
+                                </div>
+                                
+                                <div class="ide-code-display">
+                                    <div class="code-line"><span class="token-comment">// Khởi tạo một không gian chạng vạng đặc biệt</span></div>
+                                    <div class="code-line"><span class="token-keyword">const</span> <span class="token-variable">TwilightSpace</span> <span class="token-operator">=</span> {</div>
+                                    <div class="code-line pad-l-1">owner: <span class="token-string">'Gia Tue'</span>,</div>
+                                    <div class="code-line pad-l-1">creator: <span class="token-string">'Will'</span>,</div>
+                                    <div class="code-line pad-l-1">theme: <span class="token-string">'Deep Blue & Crescent Moon'</span>,</div>
+                                    <div class="code-line pad-l-1">status: <span class="token-string">'Just a normal day, made special'</span></div>
+                                    <div class="code-line">};</div>
+                                    <br>
+                                    <div class="code-line"><span class="token-keyword">function</span> <span class="token-function">renderMemories</span>(<span class="token-parameter">target</span>) {</div>
+                                    <div class="code-line pad-l-1"><span class="token-keyword">if</span> (target <span class="token-operator">===</span> TwilightSpace.owner) {</div>
+                                    <div class="code-line pad-l-2"><span class="token-keyword">let</span> heartGlow <span class="token-operator">=</span> <span class="token-number">100</span>;</div>
+                                    <div class="code-line pad-l-2"><span class="token-keyword">return</span> <span class="token-string">'Bringing a peaceful night to her ❤️'</span>;</div>
+                                    <div class="code-line pad-l-1">}</div>
+                                    <div class="code-line">}</div>
+                                    <br>
+                                    <div class="code-line"><span class="token-function">renderMemories</span>(<span class="token-string">'Gia Tue'</span>);<span class="typing-cursor"></span></div>
+                                </div>
+                            </div>
+
+                            <div class="ide-terminal-panel">
+                                <div class="terminal-tab-header">OUTPUT • TERMINAL • DEBUG CONSOLE</div>
+                                <div class="terminal-output-text">
+                                    <span class="term-path">nhgquan04@will-dev:~/projects/gia-tue$</span> node twilight_story.js<br>
+                                    <span class="term-success">[SUCCESS] Compiled successfully in 420ms.</span><br>
+                                    <span class="term-success">[INFO] Rendering Crescent Moon background light effect...</span><br>
+                                    <span class="term-warning">[STATUS] System running. Awaiting her presence...</span>
+                                </div>
+                            </div>
+
+                        </div>
+                        
+                        <div class="ide-glow-shadow"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <style>
+            /* --- CSS DESIGN FOR PART 3 --- */
+            .coder-grid-layout {
+                display: grid;
+                grid-template-columns: 1fr 1.1fr;
+                gap: 70px;
+                align-items: center;
+            }
+
+            .binary-overlay-text {
+                position: absolute;
+                top: 5%;
+                left: -5%;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 7rem;
+                font-weight: 900;
+                color: rgba(139, 163, 247, 0.015);
+                white-space: nowrap;
+                transform: rotate(-4deg);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .coder-main-heading {
+                font-size: 2.8rem;
+                font-weight: 700;
+                line-height: 1.25;
+                margin-bottom: 25px;
+                letter-spacing: -1px;
+            }
+
+            .gradient-text-twilight {
+                background: linear-gradient(135deg, #ffffff 30%, var(--c-accent) 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            .coder-biography-text p {
+                font-size: 1.05rem;
+                color: var(--t-muted);
+                margin-bottom: 20px;
+                font-weight: 300;
+                text-align: justify;
+            }
+
+            .coder-motto {
+                display: flex;
+                gap: 15px;
+                background: rgba(139, 163, 247, 0.03);
+                border-left: 3px solid var(--c-accent);
+                padding: 20px;
+                border-radius: 0 16px 16px 0;
+                margin-top: 30px;
+            }
+
+            .quote-accent {
+                font-size: 1.2rem;
+                color: var(--c-accent);
+                opacity: 0.6;
+            }
+
+            .coder-motto span {
+                font-size: 1rem;
+                font-style: italic;
+                color: #e2e8f0;
+                font-weight: 300;
+            }
+
+            .development-icons {
+                display: flex;
+                gap: 25px;
+                margin-top: 35px;
+                font-size: 1.8rem;
+                color: var(--t-muted);
+                opacity: 0.4;
+            }
+
+            .development-icons i {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+
+            .development-icons i:hover {
+                color: var(--c-accent);
+                opacity: 1;
+                transform: translateY(-5px);
+            }
+
+            /* --- IDE WINDOW STYLING --- */
+            .ide-simulation-wrapper {
+                position: relative;
+                perspective: 1000px;
+            }
+
+            .ide-window {
+                background: #0f1324; /* Twilight Dark IDE Background */
+                border: 1px solid rgba(139, 163, 247, 0.15);
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+                font-family: 'JetBrains Mono', monospace;
+                transform: rotateY(-6deg) rotateX(4deg);
+                transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+            }
+
+            .ide-simulation-wrapper:hover .ide-window {
+                transform: rotateY(0) rotateX(0);
+                border-color: rgba(139, 163, 247, 0.3);
+            }
+
+            .ide-top-bar {
+                background: #090b16;
+                padding: 12px 20px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+            }
+
+            .window-dot-group {
+                display: flex;
+                gap: 8px;
+            }
+
+            .window-dot {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+            }
+            .w-close { background: #ff5f56; }
+            .w-minimize { background: #ffbd2e; }
+            .w-maximize { background: #27c93f; }
+
+            .ide-tab-active {
+                background: #0f1324;
+                padding: 8px 20px;
+                border-radius: 8px 8px 0 0;
+                font-size: 0.8rem;
+                color: #fff;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                border: 1px solid rgba(139, 163, 247, 0.15);
+                border-bottom: none;
+                margin-bottom: -13px;
+            }
+
+            .tab-js-icon {
+                color: #f1e05a;
+            }
+
+            .ide-editor-body {
+                display: flex;
+                padding: 25px 0;
+                min-height: 280px;
+            }
+
+            .ide-line-numbers {
+                width: 55px;
+                text-align: right;
+                padding-right: 18px;
+                color: #384260;
+                font-size: 0.85rem;
+                user-select: none;
+                border-right: 1px solid rgba(139, 163, 247, 0.08);
+            }
+
+            .ide-line-numbers span {
+                display: block;
+                line-height: 1.6;
+            }
+
+            .ide-code-display {
+                flex: 1;
+                padding-left: 20px;
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+
+            /* CODE COLORS (TWILIGHT SYNTAX) */
+            .code-line { white-space: pre; }
+            .pad-l-1 { padding-left: 20px; }
+            .pad-l-2 { padding-left: 40px; }
+
+            .token-comment { color: #5c6b8a; font-style: italic; }
+            .token-keyword { color: #f472b6; } /* Pink keywords */
+            .token-variable { color: #818cf8; } /* Light indigo vars */
+            .token-operator { color: #38bdf8; } /* Cyan operators */
+            .token-string { color: #34d399; } /* Emerald strings */
+            .token-function { color: #fbbf24; } /* Amber functions */
+            .token-number { color: #fb7185; } /* Rose numbers */
+
+            .typing-cursor {
+                display: inline-block;
+                width: 2px;
+                height: 1.2em;
+                background: var(--c-accent);
+                vertical-align: bottom;
+                animation: blinkCursorEffect 1s infinite;
+                margin-left: 2px;
+            }
+
+            @keyframes blinkCursorEffect { 50% { opacity: 0; } }
+
+            /* TERMINAL STYLING */
+            .ide-terminal-panel {
+                background: #070912;
+                border-top: 1px solid rgba(139, 163, 247, 0.1);
+                padding: 15px 20px;
+                font-family: 'JetBrains Mono', monospace;
+            }
+
+            .terminal-tab-header {
+                font-size: 0.7rem;
+                color: #475569;
+                letter-spacing: 1px;
+                margin-bottom: 8px;
+                font-weight: 600;
+            }
+
+            .terminal-output-text {
+                font-size: 0.8rem;
+                line-height: 1.5;
+                color: #94a3b8;
+            }
+
+            .term-path { color: #38bdf8; }
+            .term-success { color: #34d399; }
+            .term-warning { color: #fbbf24; }
+
+            .ide-glow-shadow {
+                position: absolute;
+                top: 20%;
+                left: 15%;
+                width: 70%;
+                height: 60%;
+                background: var(--c-accent);
+                filter: blur(130px);
+                opacity: 0.1;
+                z-index: -1;
+                pointer-events: none;
+            }
+
+            @media (max-width: 968px) {
+                .coder-grid-layout { grid-template-columns: 1fr; gap: 45px; }
+                .ide-window { transform: none; }
+                .binary-overlay-text { font-size: 4rem; }
+                .coder-main-heading { font-size: 2.2rem; }
+            }
+        </style>
+        <!-- ========================================== -->
+        <!-- 11. PHẦN 4: THE ORIGIN (BENTO GRID SYSTEM) -->
+        <!-- ========================================== -->
+        <section id="origin-bento" class="section-pad" style="position: relative; z-index: 2;">
+            
+            <div class="container">
+                
+                <!-- Tiêu đề Phần -->
+                <div style="text-align: center; margin-bottom: 60px;" data-aos="fade-up">
+                    <div class="tag" style="border-color: rgba(254, 244, 179, 0.3); color: var(--c-moon); background: rgba(254, 244, 179, 0.05); margin: 0 auto 20px auto;">
+                        <i class="fas fa-fingerprint"></i>
+                        <span>Personality Core</span>
+                    </div>
+                    <h2 class="coder-main-heading" style="margin-bottom: 15px;">
+                        Những mảnh ghép<br>tạo nên <span style="font-family: 'Playfair Display', serif; font-style: italic; color: var(--c-accent);">Will.</span>
+                    </h2>
+                </div>
+
+                <!-- LƯỚI BENTO -->
+                <div class="bento-grid-container">
+                    
+                    <!-- CARD 1: CÂU CHUYỆN CÁI TÊN (Span 2) -->
+                    <div class="bento-card bento-span-2" data-aos="fade-up">
+                        <div class="bento-icon"><i class="fas fa-signature"></i></div>
+                        <h3 class="bento-title">Tại sao là "Will"?</h3>
+                        <p class="bento-desc">
+                            Câu chuyện bắt đầu từ năm nhất Đại học, trong giờ tiếng Anh của thầy <b>George Warren</b>. 
+                            <br><br>
+                            Thầy bảo mỗi người chọn một cái tên. Anh nghĩ mãi chẳng ra. Chợt thấy chữ <b>"Will"</b> phát âm nghe hao hao giống tên thật <b>"Quân"</b> (W-ill / Q-uân). Một sự lựa chọn ngẫu nhiên về thanh âm.
+                            <br><br>
+                            Nhưng ngẫm lại, ý nghĩa của nó thật sự phù hợp: <span style="color: var(--t-main); font-weight: 500;">Will là ý chí, là sự sẵn sàng.</span>
+                        </p>
+                        <!-- Ký tự mờ làm nền -->
+                        <div class="bento-bg-letter">W</div>
+                    </div>
+
+                    <!-- CARD 2: INFINITY / SẴN SÀNG (Span 1) -->
+                    <div class="bento-card bento-center" data-aos="fade-up" data-aos-delay="100" style="background: linear-gradient(145deg, rgba(20, 26, 51, 0.6), rgba(10, 12, 27, 0.8));">
+                        <i class="fas fa-infinity infinity-icon"></i>
+                        <h3 class="bento-title" style="margin-bottom: 5px;">Sẵn Sàng.</h3>
+                        <p class="bento-desc" style="font-size: 0.9rem; text-align: center;">
+                            "Trong tình yêu cũng vậy, anh sẽ luôn làm mọi thứ vì người anh yêu."
+                        </p>
+                    </div>
+
+                    <!-- CARD 3: INTROVERT STORY (Tall Card - Chiếm 2 dòng) -->
+                    <div class="bento-card bento-tall" data-aos="fade-up" data-aos-delay="200">
+                        <div class="bento-icon"><i class="fas fa-user-astronaut"></i></div>
+                        <h3 class="bento-title">Người Hướng Nội.</h3>
+                        
+                        <div class="bento-quote">
+                            "Hồi nhỏ, thế giới của anh chỉ gói gọn trong căn nhà."
+                        </div>
+
+                        <p class="bento-desc">
+                            Là con một, anh được ba mẹ quản rất chặt. Có những lần "vượt rào" trốn đi chơi với đám bạn trong xóm, kết quả là bị ba bắt về và tặng cho vài roi nhớ đời.
+                            <br><br>
+                            Những ký ức đó tạo nên anh của hiện tại: Trầm tính, thích quan sát hơn là thể hiện. Nhưng khi tìm được cảm giác an toàn ("safe zone"), anh có thể cởi mở và nói chuyện cả ngày không hết.
+                        </p>
+                    </div>
+
+                    <!-- CARD 4: THE LISTENER (Span 2) -->
+                    <div class="bento-card bento-span-2 bento-listener" data-aos="fade-up" data-aos-delay="300">
+                        <div style="position: relative; z-index: 2;">
+                            <div style="color: var(--c-accent); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; margin-bottom: 10px; letter-spacing: 1px;">MY SUPERPOWER</div>
+                            <h3 class="bento-title" style="font-size: 2.2rem; margin-bottom: 15px;">Người Lắng Nghe.</h3>
+                            <p class="bento-desc" style="max-width: 500px;">
+                                Bản năng lớn nhất của anh là sự thấu hiểu. Anh chưa biết nhiều về thế giới của <span style="color: var(--t-main); font-weight: 500;">Gia Tuệ</span>, nhưng anh luôn ở đây, sẵn sàng lắng nghe mọi câu chuyện của em. 
+                                <br>Bất cứ khi nào em thấy mệt mỏi hay áp lực.
+                            </p>
+                        </div>
+                        
+                        <!-- Hiệu ứng sóng âm -->
+                        <div class="sound-wave-container">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <style>
+            /* --- CSS DESIGN FOR PART 4 (BENTO GRID) --- */
+            .bento-grid-container {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: auto auto;
+                gap: 25px;
+            }
+
+            .bento-card {
+                background: var(--glass-bg);
+                border: 1px solid var(--glass-border);
+                border-radius: 28px;
+                padding: 35px;
+                position: relative;
+                overflow: hidden;
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+                display: flex;
+                flex-direction: column;
+            }
+
+            .bento-card:hover {
+                transform: translateY(-8px);
+                background: rgba(26, 37, 66, 0.6);
+                border-color: rgba(139, 163, 247, 0.3);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            }
+
+            /* Size Modifiers */
+            .bento-span-2 { grid-column: span 2; }
+            .bento-tall { grid-row: span 2; }
+            .bento-center { align-items: center; justify-content: center; text-align: center; }
+
+            .bento-icon {
+                width: 50px;
+                height: 50px;
+                background: rgba(139, 163, 247, 0.1);
+                color: var(--c-accent);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.4rem;
+                margin-bottom: 20px;
+            }
+
+            .infinity-icon {
+                font-size: 3.5rem;
+                color: var(--c-moon);
+                margin-bottom: 20px;
+                filter: drop-shadow(0 0 15px var(--c-moon-glow));
+            }
+
+            .bento-title {
+                font-size: 1.6rem;
+                font-weight: 700;
+                color: var(--t-main);
+                margin-bottom: 12px;
+                line-height: 1.3;
+            }
+
+            .bento-desc {
+                font-size: 1rem;
+                color: var(--t-muted);
+                line-height: 1.65;
+                font-weight: 300;
+            }
+
+            .bento-bg-letter {
+                position: absolute;
+                bottom: -40px;
+                right: -20px;
+                font-size: 14rem;
+                font-family: 'Playfair Display', serif;
+                font-style: italic;
+                font-weight: 700;
+                color: rgba(255, 255, 255, 0.02);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .bento-quote {
+                border-left: 3px solid var(--c-accent);
+                padding-left: 15px;
+                margin: 15px 0 20px 0;
+                font-style: italic;
+                color: #cbd5e1;
+                font-size: 0.95rem;
+            }
+
+            /* Listener Card & Sound Wave */
+            .bento-listener {
+                background: linear-gradient(to right, rgba(20, 26, 51, 0.6), rgba(30, 42, 75, 0.4));
+                justify-content: center;
+            }
+
+            .sound-wave-container {
+                position: absolute;
+                bottom: 0;
+                right: 40px;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                z-index: 1;
+                opacity: 0.15;
+                pointer-events: none;
+            }
+
+            .sound-wave-container span {
+                width: 12px;
+                background: var(--c-accent);
+                border-radius: 50px;
+                animation: soundPulse 1.2s infinite ease-in-out;
+            }
+
+            .sound-wave-container span:nth-child(1) { height: 40px; animation-delay: 0.0s; }
+            .sound-wave-container span:nth-child(2) { height: 80px; animation-delay: 0.2s; }
+            .sound-wave-container span:nth-child(3) { height: 120px; animation-delay: 0.4s; background: var(--c-moon); }
+            .sound-wave-container span:nth-child(4) { height: 80px; animation-delay: 0.6s; }
+            .sound-wave-container span:nth-child(5) { height: 40px; animation-delay: 0.8s; }
+
+            @keyframes soundPulse {
+                0%, 100% { transform: scaleY(0.8); }
+                50% { transform: scaleY(1.2); }
+            }
+
+            @media (max-width: 968px) {
+                .bento-grid-container { grid-template-columns: 1fr; }
+                .bento-span-2, .bento-tall { grid-column: span 1; grid-row: span 1; }
+                .sound-wave-container { right: 20px; opacity: 0.08; }
+            }
+        </style>
+        <!-- ========================================== -->
+        <!-- 12. PHẦN 5: THE SOUL CONNECTION (TƯƠNG TÁC)-->
+        <!-- ========================================== -->
+        <section id="soul-connection" class="section-pad" style="position: relative; z-index: 2; overflow: hidden;">
+            
+            <!-- Phủ bóng tối sâu hơn cho khu vực này -->
+            <div class="deep-twilight-overlay"></div>
+
+            <div class="container" style="position: relative; z-index: 2;">
+                <div class="soul-grid">
+                    
+                    <!-- CỘT TRÁI: TEXT EMOTIONAL -->
+                    <div class="soul-text" data-aos="fade-right" data-aos-duration="1500">
+                        <div class="tag" style="border-color: rgba(139, 163, 247, 0.2); color: var(--t-muted); background: transparent;">
+                            <i class="fas fa-wave-square"></i>
+                            <span>Frequency Matching</span>
+                        </div>
+                        
+                        <h2 class="coder-main-heading">
+                            Hơn cả lời nói,<br>
+                            là sự <span style="color: var(--c-accent); text-shadow: 0 0 20px var(--c-accent-glow);">Thấu Cảm.</span>
+                        </h2>
+
+                        <p style="font-size: 1.15rem; color: var(--t-muted); margin-bottom: 25px; line-height: 1.8;">
+                            Anh biết, có những ngày thế giới thật ồn ào và mệt mỏi. Những lúc đó, anh không hứa sẽ giải quyết được mọi vấn đề, nhưng anh hứa sẽ ngồi xuống và lắng nghe.
+                        </p>
+                        
+                        <div class="promise-list">
+                            <div class="promise-item">
+                                <div class="p-icon"><i class="fas fa-check"></i></div>
+                                <span>Không phán xét.</span>
+                            </div>
+                            <div class="promise-item">
+                                <div class="p-icon"><i class="fas fa-check"></i></div>
+                                <span>Không ngắt lời.</span>
+                            </div>
+                            <div class="promise-item">
+                                <div class="p-icon"><i class="fas fa-check"></i></div>
+                                <span>Chỉ đơn giản là ở bên cạnh.</span>
+                            </div>
+                        </div>
+
+                        <p style="margin-top: 35px; font-style: italic; opacity: 0.7; color: #cbd5e1;">
+                            "Chỉ cần em ra tín hiệu, anh sẽ luôn phản hồi."
+                        </p>
+                    </div>
+
+                    <!-- CỘT PHẢI: INTERACTIVE SOUL ORB -->
+                    <div class="soul-visualizer" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="300">
+                        
+                        <!-- Lõi tâm hồn (The Core) -->
+                        <div class="soul-orb" id="soul-orb"></div>
+
+                        <!-- Các vòng sóng lan tỏa (Ripples) -->
+                        <div class="soul-ripple sr-1"></div>
+                        <div class="soul-ripple sr-2"></div>
+                        <div class="soul-ripple sr-3"></div>
+
+                        <!-- Nút giữ kết nối -->
+                        <div class="interaction-zone">
+                            <button class="connect-btn" onmousedown="connectSoul()" onmouseup="disconnectSoul()" ontouchstart="connectSoul()" ontouchend="disconnectSoul()">
+                                <i class="fas fa-fingerprint"></i>
+                                <span>Giữ để kết nối</span>
+                            </button>
+                            <div class="soul-status" id="soul-status">Status: Waiting for signal...</div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <style>
+            /* --- CSS DESIGN FOR PART 5 (SOUL CONNECTION) --- */
+            .deep-twilight-overlay {
+                position: absolute;
+                inset: 0;
+                background: radial-gradient(circle at 75% 50%, rgba(139, 163, 247, 0.03) 0%, rgba(3, 4, 11, 0.8) 60%);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .soul-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 80px;
+                align-items: center;
+            }
+
+            /* Promise List */
+            .promise-list {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 30px;
+            }
+
+            .promise-item {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                color: var(--t-main);
+                font-size: 1.05rem;
+            }
+
+            .p-icon {
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background: rgba(139, 163, 247, 0.1);
+                color: var(--c-accent);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.7rem;
+            }
+
+            /* Soul Visualizer */
+            .soul-visualizer {
+                position: relative;
+                width: 100%;
+                height: 400px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+
+            /* The Core */
+            .soul-orb {
+                width: 120px;
+                height: 120px;
+                background: radial-gradient(circle, #fff 0%, var(--c-accent) 40%, transparent 80%);
+                border-radius: 50%;
+                position: relative;
+                z-index: 10;
+                box-shadow: 0 0 50px var(--c-accent-glow);
+                animation: gentleBreathe 4s ease-in-out infinite;
+                transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+
+            /* Active State (Khi chạm vào) */
+            .soul-orb.active-orb {
+                transform: scale(1.5);
+                /* Đổi sang màu vàng ấm của ánh trăng khi kết nối */
+                background: radial-gradient(circle, #fff 0%, var(--c-moon) 40%, transparent 80%);
+                box-shadow: 0 0 90px rgba(254, 244, 179, 0.5);
+                animation-duration: 0.8s; /* Đập nhanh hơn */
+            }
+
+            @keyframes gentleBreathe {
+                0%, 100% { transform: scale(1); opacity: 0.8; }
+                50% { transform: scale(1.1); opacity: 1; }
+            }
+
+            /* Ripples */
+            .soul-ripple {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                border-radius: 50%;
+                border: 1px solid rgba(139, 163, 247, 0.15);
+                opacity: 0;
+                pointer-events: none;
+                transition: border-color 0.5s ease;
+            }
+            
+            .sr-1 { width: 200px; height: 200px; animation: rippleOut 4s infinite 0s; }
+            .sr-2 { width: 300px; height: 300px; animation: rippleOut 4s infinite 1.3s; }
+            .sr-3 { width: 400px; height: 400px; animation: rippleOut 4s infinite 2.6s; }
+
+            @keyframes rippleOut {
+                0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.6; }
+                100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+            }
+
+            /* Interaction Zone */
+            .interaction-zone {
+                position: absolute;
+                bottom: -50px;
+                text-align: center;
+                z-index: 20;
+            }
+
+            .connect-btn {
+                background: transparent;
+                border: 1px solid var(--t-muted);
+                color: var(--t-main);
+                padding: 12px 30px;
+                border-radius: 30px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.9rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin: 0 auto;
+                outline: none;
+                user-select: none;
+                -webkit-user-select: none;
+            }
+            
+            .connect-btn:hover {
+                border-color: var(--c-accent);
+                color: var(--c-accent);
+                background: rgba(139, 163, 247, 0.05);
+            }
+            
+            .connect-btn:active {
+                transform: scale(0.95);
+            }
+
+            .soul-status {
+                margin-top: 12px;
+                font-size: 0.75rem;
+                color: var(--t-muted);
+                font-family: 'JetBrains Mono', monospace;
+                transition: color 0.4s ease;
+            }
+
+            @media (max-width: 968px) {
+                .soul-grid { grid-template-columns: 1fr; gap: 50px; }
+                .soul-visualizer { height: 350px; margin-top: 30px; }
+                .interaction-zone { bottom: -30px; }
+            }
+        </style>
+
+        <script>
+            // --- JAVASCRIPT FOR SOUL CONNECTION ---
+            function connectSoul() {
+                const orb = document.getElementById('soul-orb');
+                const status = document.getElementById('soul-status');
+                const ripples = document.querySelectorAll('.soul-ripple');
+                
+                // Kích hoạt trạng thái kết nối
+                orb.classList.add('active-orb');
+                
+                // Cập nhật text & đổi sang màu trăng
+                status.innerText = "Status: Connected. Listening to Gia Tue...";
+                status.style.color = "var(--c-moon)";
+                
+                // Thay đổi hiệu ứng sóng
+                ripples.forEach(r => {
+                    r.style.animationDuration = '1.2s';
+                    r.style.borderColor = 'rgba(254, 244, 179, 0.3)';
+                });
+            }
+
+            function disconnectSoul() {
+                const orb = document.getElementById('soul-orb');
+                const status = document.getElementById('soul-status');
+                const ripples = document.querySelectorAll('.soul-ripple');
+                
+                // Trở về bình thường
+                orb.classList.remove('active-orb');
+                
+                status.innerText = "Status: Waiting for signal...";
+                status.style.color = "var(--t-muted)";
+                
+                ripples.forEach(r => {
+                    r.style.animationDuration = '4s';
+                    r.style.borderColor = 'rgba(139, 163, 247, 0.15)';
+                });
+            }
+        </script>
+        <!-- ========================================== -->
+        <!-- 13. PHẦN 6: THE KITCHEN SYMPHONY (GÓC BẾP) -->
+        <!-- ========================================== -->
+        <section id="kitchen-zone" class="section-pad" style="position: relative; z-index: 2;">
+            
+            <!-- Hào quang lửa bếp ấm áp đè lên nền chạng vạng -->
+            <div class="kitchen-glow-overlay"></div>
+
+            <div class="container">
+                
+                <!-- Tiêu đề chương nấu ăn -->
+                <div style="text-align: center; margin-bottom: 70px;" data-aos="fade-up">
+                    <div class="tag" style="border-color: rgba(255, 191, 128, 0.3); color: var(--c-warm); background: rgba(255, 191, 128, 0.05); margin: 0 auto 20px auto;">
+                        <i class="fas fa-fire"></i>
+                        <span>My Love Language</span>
+                    </div>
+                    <h2 class="coder-main-heading">
+                        Góc bếp nhỏ,<br>
+                        <span style="background: linear-gradient(to right, #ffffff, var(--c-warm)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Hạnh phúc to.</span>
+                    </h2>
+                </div>
+
+                <!-- BỐ CỤC KHÔNG ĐỐI XỨNG (ASYMMETRIC GRID) -->
+                <div class="kitchen-intro-grid">
+                    
+                    <!-- Khối chữ kể chuyện -->
+                    <div class="kitchen-narrative-text" data-aos="fade-right" data-aos-duration="1200">
+                        <h3 class="kitchen-sub-title">Từ niềm vui đứng bếp...</h3>
+                        
+                        <div class="kitchen-paragraph">
+                            <p>
+                                Đối với anh, nấu ăn không chỉ đơn thuần là làm chín thực phẩm để lấp đầy chiếc bụng đói. Đó là một khoảng lặng bình yên, một hình thức thiền định sau những giờ quay cuồng bên những dòng code căng thẳng.
+                            </p>
+                            <p>
+                                Anh thích cái cảm giác tự tay lựa chọn nguyên liệu, thích nghe tiếng xèo xèo vui tai của chảo lửa, thích mùi hương dịu dàng của gia vị lan tỏa trong không gian. Nhưng trên tất cả, niềm hạnh phúc lớn nhất của người đứng bếp là được nhìn thấy người mình thương thưởng thức món ăn một cách ngon miệng.
+                            </p>
+                            <p>
+                                Người ta thường nói con đường ngắn nhất đến trái tim là đi qua dạ dày. Anh không biết mình nấu ăn có đủ ngon để chấm 10 điểm không, nhưng anh chắc chắn mỗi món ăn anh làm đều được nêm nếm bằng sự kiên nhẫn và chân thành tối đa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Khối trang trí viễn cảnh tương lai -->
+                    <div class="kitchen-dream-card" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+                        <div class="dream-card-content">
+                            <div class="dream-icon-wrap">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h4 class="dream-heading">A Twilight Dream</h4>
+                            <p class="dream-body-text">
+                                Anh vẫn thường hay tưởng tượng về một buổi chiều chạng vạng bình yên... <br><br>
+                                Nơi căn bếp nhỏ có hai người, anh đứng sơ chế nguyên liệu, em phụ trách nêm nếm (hoặc ngược lại). Không cần những món ăn quá cầu kỳ, chỉ cần cùng nhau chuẩn bị bữa tối, huyên thuyên về một ngày đã qua và ngập tràn tiếng cười.
+                            </p>
+                        </div>
+                        
+                        <!-- Đường viền trang trí chạy sáng tinh tế -->
+                        <div class="dream-card-border-glow"></div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <style>
+            /* --- CSS DESIGN FOR PART 6 (THE KITCHEN INTRO) --- */
+            .kitchen-glow-overlay {
+                position: absolute;
+                top: -10%;
+                right: -10%;
+                width: 65vw;
+                height: 80vh;
+                /* Chuyển màu mượt mà từ cam ấm sang trong suốt */
+                background: radial-gradient(circle, rgba(255, 191, 128, 0.04) 0%, transparent 65%);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .kitchen-intro-grid {
+                display: grid;
+                grid-template-columns: 1.1fr 0.9fr;
+                gap: 60px;
+                align-items: center;
+            }
+
+            .kitchen-sub-title {
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: #ffffff;
+                margin-bottom: 20px;
+            }
+
+            .kitchen-paragraph p {
+                font-size: 1.05rem;
+                color: var(--t-muted);
+                line-height: 1.75;
+                margin-bottom: 20px;
+                font-weight: 300;
+                text-align: justify;
+            }
+
+            /* Dream Card Styling */
+            .kitchen-dream-card {
+                background: linear-gradient(135deg, rgba(255, 191, 128, 0.03) 0%, rgba(16, 24, 48, 0.6) 100%);
+                border: 1px dashed rgba(255, 191, 128, 0.2);
+                border-radius: 32px;
+                padding: 40px;
+                position: relative;
+                overflow: hidden;
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                transition: all 0.4s ease;
+            }
+
+            .kitchen-dream-card:hover {
+                transform: scale(1.02);
+                border-style: solid;
+                border-color: var(--c-warm);
+                box-shadow: 0 15px 35px rgba(255, 191, 128, 0.1);
+            }
+
+            .dream-icon-wrap {
+                width: 55px;
+                height: 55px;
+                background: rgba(255, 191, 128, 0.1);
+                color: var(--c-warm);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.3rem;
+                margin-bottom: 25px;
+            }
+
+            .dream-heading {
+                font-family: 'Cinzel', serif;
+                font-size: 1.4rem;
+                letter-spacing: 2px;
+                color: #ffffff;
+                margin-bottom: 15px;
+                font-weight: 600;
+            }
+
+            .dream-body-text {
+                font-size: 1rem;
+                color: var(--t-muted);
+                line-height: 1.7;
+                font-weight: 300;
+            }
+
+            .dream-card-border-glow {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(45deg, transparent, rgba(255, 191, 128, 0.05), transparent);
+                transform: translateX(-100%);
+                transition: transform 0.6s ease;
+            }
+
+            .kitchen-dream-card:hover .dream-card-border-glow {
+                transform: translateX(100%);
+            }
+
+            @media (max-width: 968px) {
+                .kitchen-intro-grid {
+                    grid-template-columns: 1fr;
+                    gap: 40px;
+                }
+                .kitchen-dream-card {
+                    padding: 30px;
+                }
+            }
+        </style>
+        <!-- ========================================== -->
+        <!-- 14. PHẦN 7: THE 3D FOOD GALLERY (ALBUM 3D) -->
+        <!-- ========================================== -->
+        <section id="kitchen-gallery" class="section-pad" style="position: relative; z-index: 2; padding-top: 0;">
+            
+            <div class="container">
+                
+                <!-- Vòng xoay Slider 3D -->
+                <div class="swiper-container-wrapper" data-aos="zoom-in" data-aos-duration="1400">
+                    <div class="swiper twilight-swiper">
+                        <div class="swiper-wrapper">
+                            
+                            <!-- Món số 1: Steak & Wine -->
+                            <div class="swiper-slide food-slide-item">
+                                <div class="food-slide-card">
+                                    <img src="bep1.jpg" alt="Steak & Wine" />
+                                    <div class="food-slide-overlay">
+                                        <div class="food-slide-tag">Daily Life</div>
+                                        <h4 class="food-slide-name">Traditional Vietnamese foods</h4>
+                                        <p class="food-slide-desc">Đây sẽ là những gì em sẽ thấy sau một ngày mệt mỏi</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Món số 2: Homemade Pizza -->
+                            <div class="swiper-slide food-slide-item">
+                                <div class="food-slide-card">
+                                    <img src="bep2.PNG" alt="Homemade Pizza" />
+                                    <div class="food-slide-overlay">
+                                        <div class="food-slide-tag">School & Work</div>
+                                        <h4 class="food-slide-name">For your busy days</h4>
+                                        <p class="food-slide-desc">Nếu sau này có dịp anh rất muốn nấu ăn cho em mang đi học hay đi làm hehe.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Món số 3: Pasta Carbonara -->
+                            <div class="swiper-slide food-slide-item">
+                                <div class="food-slide-card">
+                                    <img src="bep3.jpg" alt="Pasta Carbonara" />
+                                    <div class="food-slide-overlay">
+                                        <div class="food-slide-tag">Being a Doctor</div>
+                                        <h4 class="food-slide-name">For your health</h4>
+                                        <p class="food-slide-desc">Dành cho những ngày em ốm đau</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Món số 5: Sweet Dessert -->
+                            <div class="swiper-slide food-slide-item">
+                                <div class="food-slide-card">
+                                    <img src="bep5.PNG" alt="Pancakes" />
+                                    <div class="food-slide-overlay">
+                                        <div class="food-slide-tag">My Special</div>
+                                        <h4 class="food-slide-name">Pasta</h4>
+                                        <p class="food-slide-desc">Đây là món ăn mà anh tự tin nhất</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        
+                        <!-- Bộ điều hướng nhỏ ở dưới slider -->
+                        <div class="swiper-pagination twilight-swiper-pagination"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <style>
+            /* --- CSS DESIGN FOR PART 7 (3D FOOD ALBUM SLIDER) --- */
+            .swiper-container-wrapper {
+                width: 100%;
+                padding: 30px 0;
+                position: relative;
+            }
+
+            .twilight-swiper {
+                width: 100%;
+                padding-top: 20px;
+                padding-bottom: 60px;
+                overflow: visible !important; /* Đảm bảo hiệu ứng 3D không bị cắt viền */
+            }
+
+            .food-slide-item {
+                background-position: center;
+                background-size: cover;
+                width: 320px;
+                height: 440px;
+                border-radius: 24px;
+                overflow: hidden;
+                /* Làm mờ các slide ở xa */
+                filter: blur(3px) brightness(0.5);
+                opacity: 0.4;
+                transform: scale(0.85);
+                transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            }
+
+            /* Slide trung tâm đang active */
+            .twilight-swiper .swiper-slide-active {
+                filter: blur(0) brightness(1);
+                opacity: 1;
+                transform: scale(1);
+                z-index: 10;
+                box-shadow: 0 25px 60px rgba(139, 163, 247, 0.15), 0 15px 30px rgba(0, 0, 0, 0.6);
+            }
+
+            .food-slide-card {
+                width: 100%;
+                height: 100%;
+                position: relative;
+                background: var(--c-twilight);
+                border: 1px solid var(--glass-border);
+                border-radius: 24px;
+                overflow: hidden;
+            }
+
+            .food-slide-card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.7s ease;
+            }
+
+            .swiper-slide-active:hover .food-slide-card img {
+                transform: scale(1.08);
+            }
+
+            /* Overlay chứa thông tin món ăn */
+            .food-slide-overlay {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                padding: 35px 25px 25px 25px;
+                background: linear-gradient(to top, rgba(3, 4, 11, 0.95) 0%, rgba(3, 4, 11, 0.7) 60%, transparent 100%);
+                color: #ffffff;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                z-index: 2;
+            }
+
+            .food-slide-tag {
+                display: inline-block;
+                align-self: flex-start;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.7rem;
+                color: var(--c-warm);
+                border: 1px solid rgba(255, 191, 128, 0.3);
+                padding: 4px 10px;
+                border-radius: 50px;
+                margin-bottom: 12px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                background: rgba(255, 191, 128, 0.05);
+            }
+
+            .food-slide-name {
+                font-size: 1.3rem;
+                font-weight: 700;
+                margin-bottom: 8px;
+                line-height: 1.3;
+                letter-spacing: -0.3px;
+            }
+
+            .food-slide-desc {
+                font-size: 0.85rem;
+                color: var(--t-muted);
+                line-height: 1.5;
+                font-weight: 300;
+            }
+
+            /* Custom Dots Pagination cho Swiper */
+            .twilight-swiper-pagination {
+                bottom: 10px !important;
+            }
+
+            .twilight-swiper-pagination .swiper-pagination-bullet {
+                width: 8px;
+                height: 8px;
+                background: var(--t-muted);
+                opacity: 0.3;
+                transition: all 0.3s ease;
+                margin: 0 6px !important;
+            }
+
+            .twilight-swiper-pagination .swiper-pagination-bullet-active {
+                background: var(--c-accent) !important;
+                opacity: 1 !important;
+                width: 24px !important;
+                border-radius: 4px !important;
+                box-shadow: 0 0 10px var(--c-accent-glow);
+            }
+
+            @media (max-width: 768px) {
+                .food-slide-item {
+                    width: 260px;
+                    height: 380px;
+                }
+                .food-slide-name {
+                    font-size: 1.15rem;
+                }
+            }
+        </style>
+
+        <script>
+            // Hàm khởi tạo Swiper 3D Coverflow dành riêng cho Góc bếp
+            function initKitchenSwiper() {
+                if (typeof Swiper !== 'undefined') {
+                    new Swiper(".twilight-swiper", {
+                        effect: "coverflow",
+                        grabCursor: true,
+                        centeredSlides: true,
+                        slidesPerView: "auto",
+                        initialSlide: 2, // Focus vào slide giữa (Pasta Carbonara)
+                        coverflowEffect: {
+                            rotate: 35,
+                            stretch: 0,
+                            depth: 160,
+                            modifier: 1,
+                            slideShadows: true,
+                        },
+                        pagination: {
+                            el: ".twilight-swiper-pagination",
+                            clickable: true,
+                        },
+                        autoplay: {
+                            delay: 3500,
+                            disableOnInteraction: false,
+                            pauseOnMouseEnter: true,
+                        },
+                    });
+                    console.log("System: Kitchen 3D Swiper initialized successfully.");
+                } else {
+                    console.error("System Error: Swiper library is missing.");
+                }
+            }
+
+            // Đăng ký kích hoạt Swiper khi thế giới Main mở ra
+            // Chúng ta chèn hàm này vào chuỗi thực thi của `initMainWorld` ở các phần trước
+            const checkMainActivation = setInterval(() => {
+                const mainWrapper = document.getElementById('main-content');
+                if (mainWrapper && !mainWrapper.classList.contains('hidden-layer')) {
+                    // Chờ hiệu ứng mờ kết thúc rồi chạy
+                    setTimeout(initKitchenSwiper, 600);
+                    clearInterval(checkMainActivation);
+                }
+            }, 500);
+        </script>
+        <!-- ========================================== -->
+        <!-- 15. PHẦN 8: THE ACTIVE LIFE (NĂNG LƯỢNG & TẦM NHÌN) -->
+        <!-- ========================================== -->
+        <section id="energy-vision" class="section-pad" style="position: relative; z-index: 2;">
+            
+            <!-- Lưới tọa độ chìm phía sau tạo cảm giác hiện đại -->
+            <div class="cyber-grid-bg"></div>
+
+            <div class="container">
+                
+                <!-- Tiêu đề Phần -->
+                <div style="text-align: center; margin-bottom: 70px;" data-aos="fade-up">
+                    <div class="tag" style="border-color: rgba(139, 163, 247, 0.3); color: var(--c-accent); background: rgba(139, 163, 247, 0.05); margin: 0 auto 20px auto;">
+                        <i class="fas fa-bolt"></i>
+                        <span>Energy & Growth</span>
+                    </div>
+                    <h2 class="coder-main-heading">
+                        Vận động thể chất,<br>
+                        <span class="gradient-text-twilight">Mở rộng tư duy.</span>
+                    </h2>
+                </div>
+
+                <div class="energy-grid-layout">
+                    
+                    <!-- 1. BADMINTON PLAYER CARD -->
+                    <div class="player-profile-card" data-aos="fade-right" data-aos-duration="1200">
+                        <!-- Ảnh nền thẻ (Thay link ảnh của bạn vào đây nếu muốn) -->
+                        <div class="player-bg-img"></div>
+                        <div class="player-overlay-gradient"></div>
+
+                        <!-- Header Thẻ -->
+                        <div class="player-header">
+                            <div class="player-rating">99</div>
+                            <div class="player-role">BADMINTON</div>
+                        </div>
+
+                        <!-- Nội dung Thẻ -->
+                        <div class="player-details">
+                            <h3 class="player-name">WILL</h3>
+                            <p class="player-bio">
+                                "Không phải vận động viên chuyên nghiệp, nhưng đam mê thì có thừa. Anh mê cái cảm giác vung vợt xả hết áp lực và mồ hôi nhễ nhại sau mỗi set cầu."
+                            </p>
+
+                            <!-- Các chỉ số (Stats) -->
+                            <div class="player-stats">
+                                <div class="stat-item">
+                                    <div class="stat-label"><span>Passion</span><span>100%</span></div>
+                                    <div class="stat-bar"><div class="stat-fill" style="width: 100%;"></div></div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label"><span>Technique</span><span>75%</span></div>
+                                    <div class="stat-bar"><div class="stat-fill" style="width: 75%;"></div></div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-label"><span>Stamina</span><span>85%</span></div>
+                                    <div class="stat-bar"><div class="stat-fill" style="width: 85%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. STUDY DATE & VISION BOARD -->
+                    <div class="vision-board-card" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="200">
+                        
+                        <div class="vision-header-icon">
+                            <i class="fas fa-book-reader"></i>
+                        </div>
+                        
+                        <h3 class="vision-title">Study Date.</h3>
+                        
+                        <h2 class="vision-quote">
+                            "Anh không chỉ tìm tình yêu,<br>
+                            anh tìm <span style="color: var(--c-accent);">người đồng hành.</span>"
+                        </h2>
+
+                        <p class="vision-text">
+                            Thay vì chỉ lặp đi lặp lại những buổi đi xem phim hay trà sữa ồn ào, anh muốn có những không gian yên tĩnh mà chúng ta cùng nhau tốt lên. 
+                            <br><br>
+                            Một buổi "Study Date" nơi quán cà phê góc hẻm: Anh ngồi code, Gia Tuệ ngồi làm việc hay học bài. Thỉnh thoảng ngước lên nhìn nhau mỉm cười. Chúng ta sẽ cùng xây dựng tương lai, không ngừng học hỏi lẫn nhau. Đó là "Healthy Relationship" mà anh luôn hướng tới.
+                        </p>
+
+                        <!-- Roadmap nhỏ -->
+                        <div class="vision-roadmap">
+                            <div class="road-point active-point">
+                                <div class="point-dot"></div>
+                                <span>Coffee</span>
+                            </div>
+                            <div class="road-point active-point">
+                                <div class="point-dot"></div>
+                                <span>Books</span>
+                            </div>
+                            <div class="road-point pulse-point">
+                                <div class="point-dot"></div>
+                                <span style="color: var(--c-accent); font-weight: bold;">Future</span>
+                            </div>
+                        </div>
+
+                        <!-- Decor mờ ảo -->
+                        <i class="fas fa-graduation-cap vision-bg-icon"></i>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <style>
+            /* --- CSS DESIGN FOR PART 8 (ENERGY & VISION) --- */
+            
+            .cyber-grid-bg {
+                position: absolute;
+                inset: 0;
+                background-image: 
+                    linear-gradient(rgba(139, 163, 247, 0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(139, 163, 247, 0.03) 1px, transparent 1px);
+                background-size: 40px 40px;
+                z-index: 0;
+                pointer-events: none;
+                mask-image: radial-gradient(circle at center, black 0%, transparent 70%);
+                -webkit-mask-image: radial-gradient(circle at center, black 0%, transparent 70%);
+            }
+
+            .energy-grid-layout {
+                display: grid;
+                grid-template-columns: 1fr 1.1fr;
+                gap: 50px;
+                align-items: center;
+            }
+
+            /* --- 1. PLAYER CARD STYLES --- */
+            .player-profile-card {
+                position: relative;
+                height: 520px;
+                border-radius: 30px;
+                overflow: hidden;
+                border: 1px solid var(--glass-border);
+                background: #0a0e1a;
+                transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            }
+
+            .player-profile-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+                border-color: rgba(139, 163, 247, 0.4);
+            }
+
+            .player-bg-img {
+                position: absolute;
+                inset: 0;
+                background: url('https://images.unsplash.com/photo-1626224583764-847890e0e999?q=80&w=600&auto=format&fit=crop') center/cover;
+                filter: grayscale(100%) brightness(0.7);
+                transition: all 0.6s ease;
+            }
+
+            .player-profile-card:hover .player-bg-img {
+                filter: grayscale(30%) brightness(0.9);
+                transform: scale(1.05);
+            }
+
+            .player-overlay-gradient {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to top, #03040b 10%, rgba(3, 4, 11, 0.8) 50%, transparent 100%);
+                z-index: 1;
+            }
+
+            .player-header {
+                position: absolute;
+                top: 25px;
+                left: 25px;
+                z-index: 2;
+                font-family: 'JetBrains Mono', monospace;
+            }
+
+            .player-rating {
+                font-size: 2.8rem;
+                font-weight: 700;
+                color: var(--c-accent);
+                line-height: 1;
+                text-shadow: 0 0 15px var(--c-accent-glow);
+            }
+
+            .player-role {
+                font-size: 0.85rem;
+                letter-spacing: 2px;
+                color: var(--t-main);
+                opacity: 0.8;
+                margin-top: 5px;
+            }
+
+            .player-details {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                padding: 35px;
+                z-index: 2;
+            }
+
+            .player-name {
+                font-size: 2.5rem;
+                font-weight: 900;
+                color: #ffffff;
+                letter-spacing: 2px;
+                margin-bottom: 15px;
+                font-family: 'Cinzel', serif;
+            }
+
+            .player-bio {
+                font-size: 0.95rem;
+                color: var(--t-muted);
+                margin-bottom: 25px;
+                line-height: 1.6;
+                font-style: italic;
+            }
+
+            .player-stats {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .stat-item {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .stat-label {
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.8rem;
+                color: #cbd5e1;
+                font-family: 'JetBrains Mono', monospace;
+            }
+
+            .stat-bar {
+                width: 100%;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 4px;
+                overflow: hidden;
+            }
+
+            .stat-fill {
+                height: 100%;
+                background: var(--c-accent);
+                box-shadow: 0 0 10px var(--c-accent-glow);
+                border-radius: 4px;
+            }
+
+            /* --- 2. VISION BOARD STYLES --- */
+            .vision-board-card {
+                background: linear-gradient(145deg, rgba(16, 24, 48, 0.8) 0%, rgba(10, 12, 27, 0.9) 100%);
+                border: 1px solid var(--glass-border);
+                border-radius: 30px;
+                padding: 45px;
+                position: relative;
+                overflow: hidden;
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+            }
+
+            .vision-header-icon {
+                width: 50px;
+                height: 50px;
+                background: rgba(139, 163, 247, 0.1);
+                color: var(--c-accent);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.3rem;
+                margin-bottom: 20px;
+            }
+
+            .vision-title {
+                font-size: 1.6rem;
+                font-weight: 700;
+                color: #ffffff;
+                margin-bottom: 15px;
+            }
+
+            .vision-quote {
+                font-size: 2rem;
+                color: #ffffff;
+                line-height: 1.3;
+                margin-bottom: 20px;
+                font-weight: 600;
+            }
+
+            .vision-text {
+                font-size: 1.05rem;
+                color: var(--t-muted);
+                line-height: 1.75;
+                margin-bottom: 40px;
+                font-weight: 300;
+                text-align: justify;
+            }
+
+            /* Roadmap */
+            .vision-roadmap {
+                display: flex;
+                justify-content: space-between;
+                position: relative;
+            }
+
+            .vision-roadmap::before {
+                content: '';
+                position: absolute;
+                top: 7px;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background: rgba(255, 255, 255, 0.1);
+                z-index: 1;
+            }
+
+            .road-point {
+                position: relative;
+                z-index: 2;
+                text-align: center;
+            }
+
+            .point-dot {
+                width: 16px;
+                height: 16px;
+                background: #1e293b;
+                border: 2px solid #475569;
+                border-radius: 50%;
+                margin: 0 auto 10px auto;
+                transition: 0.3s;
+            }
+
+            .active-point .point-dot {
+                background: var(--c-accent);
+                border-color: #ffffff;
+                box-shadow: 0 0 12px var(--c-accent-glow);
+            }
+
+            .pulse-point .point-dot {
+                background: #ffffff;
+                border-color: var(--c-accent);
+                animation: pulseGlow 2s infinite;
+            }
+
+            @keyframes pulseGlow {
+                0% { box-shadow: 0 0 0 0 rgba(139, 163, 247, 0.6); }
+                70% { box-shadow: 0 0 0 12px rgba(139, 163, 247, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(139, 163, 247, 0); }
+            }
+
+            .road-point span {
+                font-size: 0.8rem;
+                color: var(--t-muted);
+                font-family: 'JetBrains Mono', monospace;
+            }
+
+            .vision-bg-icon {
+                position: absolute;
+                bottom: -20px;
+                right: -20px;
+                font-size: 14rem;
+                color: rgba(139, 163, 247, 0.03);
+                transform: rotate(-15deg);
+                pointer-events: none;
+            }
+
+            @media (max-width: 968px) {
+                .energy-grid-layout { grid-template-columns: 1fr; gap: 40px; }
+                .player-profile-card { height: 480px; }
+                .vision-board-card { padding: 35px; }
+            }
+        </style>
+        <!-- ========================================== -->
+        <!-- 16. PHẦN 9B: CINEMA TWILIGHT (PHIM ẢNH)   -->
+        <!-- ========================================== -->
+        <section id="cinema-twilight" class="section-pad" style="position: relative; z-index: 2;">
+            
+            <div class="cinema-bg-glow"></div>
+
+            <div class="container" style="position: relative; z-index: 2;">
+                
+                <!-- Tiêu đề Phần -->
+                <div style="text-align: center; margin-bottom: 80px;" data-aos="fade-up">
+                    <div class="tag" style="border-color: rgba(254, 244, 179, 0.4); color: var(--c-moon); background: rgba(254, 244, 179, 0.08); margin: 0 auto 20px auto;">
+                        <i class="fas fa-film"></i>
+                        <span>The Silver Screen</span>
+                    </div>
+                    <h2 class="coder-main-heading">
+                        Chiều chiều dưới ánh sáng xanh,<br>
+                        <span style="font-family: 'Playfair Display', serif; font-style: italic; color: var(--c-moon);">Anh mê những câu chuyện về Chạng Vạng.</span>
+                    </h2>
+                </div>
+
+                <div class="cinema-main-grid">
+                    
+                    <!-- Cột trái: Kỳ tích tình yêu -->
+                    <div class="cinema-narrative" data-aos="fade-right" data-aos-duration="1200">
+                        
+                        <h3 class="cinema-subtitle">Một Series Ghi Dấu Thanh Xuân</h3>
+                        
+                        <p class="cinema-intro-text">
+                            Không khó để nhận ra rằng anh là một tín đồ của <span style="color: var(--c-moon); font-weight: 600;">The Twilight Saga</span>. Từ những ngày học cấp 3, mỗi chiều cuối tuần anh lại sắm ghế ở tiệm cà phê góc, kéo khăn quanh vai và... "đắm" vào thế giới bóng đêm của lâu đài Cullen.
+                        </p>
+
+                        <p class="cinema-story">
+                            Không phải vì những cảnh hành động hoành tráng hay những hiệu ứng CGI "khủng". Đó là <b>câu chuyện tình yêu</b> giữa <span style="color: var(--t-main);">Edward</span> và <span style="color: var(--t-main);">Bella</span> — hai linh hồn đối lập nhưng lại "cùng tần số", tìm thấy nhau trong chạng vạng muộn màng của thế giới ma cà rồng.
+                        </p>
+
+                        <div class="cinema-love-parallel">
+                            <div class="parallel-item">
+                                <div class="p-title">Edward & Bella</div>
+                                <div class="p-divider"></div>
+                                <div class="p-desc">
+                                    "Edward, tôi sợ không phải lúc, tôi sợ lựa chọn sai lầm..."
+                                    <br><br>
+                                    <i>"Tôi không thể sống trong một thế giới mà em không tồn tại."</i>
+                                </div>
+                            </div>
+                            <div class="parallel-item">
+                                <div class="p-title">Will & Gia Tue</div>
+                                <div class="p-divider"></div>
+                                <div class="p-desc">
+                                    Anh không biết em nghĩ gì, nhưng anh biết mình cần phải có em bên cạnh trong hành trình này.
+                                    <br><br>
+                                    <i>"Nếu em là lựa chọn của anh, thì anh sẽ chọn em vô số lần."</i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="cinema-philosophy" style="margin-top: 35px;">
+                            Twilight dạy cho anh rằng <b>tình yêu không phải về hoàn hảo</b>. Nó về việc chọn đứng bên cạnh những người bạn yêu thương, dù biết rằng sẽ có đau khổ. Nó về <span style="color: var(--c-moon); font-weight: 600;">sự chân thành và tính bền bỉ</span> — những thứ anh muốn nuôi dưỡng cùng em.
+                        </p>
+
+                    </div>
+
+                    <!-- Cột phải: Gallery Poster -->
+                    <div class="cinema-poster-gallery" data-aos="zoom-in" data-aos-duration="1200" data-aos-delay="200">
+                        
+                        <div class="poster-stack">
+                            
+                            <!-- Poster 1: Twilight -->
+                            <div class="poster-card poster-1" style="transform: rotate(-8deg); z-index: 4;">
+                                <img src="tw1.jpg" alt="Twilight" />
+                                <div class="poster-label">
+                                    <span class="film-year">2008</span>
+                                    <span class="film-title">Twilight</span>
+                                </div>
+                                <div class="poster-highlight-text">Where It All Began</div>
+                            </div>
+
+                            <!-- Poster 2: New Moon -->
+                            <div class="poster-card poster-2" style="transform: rotate(-2deg); z-index: 3;">
+                                <img src="tw2.jpg" alt="New Moon" />
+                                <div class="poster-label">
+                                    <span class="film-year">2009</span>
+                                    <span class="film-title">New Moon</span>
+                                </div>
+                                <div class="poster-highlight-text">Love Prevails</div>
+                            </div>
+
+                            <!-- Poster 3: Eclipse -->
+                            <div class="poster-card poster-3" style="transform: rotate(4deg); z-index: 2;">
+                                <img src="tw3.jpg" alt="Eclipse" />
+                                <div class="poster-label">
+                                    <span class="film-year">2010</span>
+                                    <span class="film-title">Eclipse</span>
+                                </div>
+                                <div class="poster-highlight-text">Always Choose Wisely</div>
+                            </div>
+
+                            <!-- Poster 4: Breaking Dawn Part 1 -->
+                            <div class="poster-card poster-4" style="transform: rotate(8deg); z-index: 1;">
+                                <img src="tw4.jpg" alt="Breaking Dawn" />
+                                <div class="poster-label">
+                                    <span class="film-year">2011-2012</span>
+                                    <span class="film-title">Breaking Dawn</span>
+                                </div>
+                                <div class="poster-highlight-text">Forever & Always</div>
+                            </div>
+
+                        </div>
+
+                        <p class="gallery-note">
+                            <i class="fas fa-note-sticky"></i>
+                            <span>Click từng bộ phim để xem thêm chi tiết về anh...</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Phần hình ảnh chèn thêm -->
+                <div style="margin-top: 100px;" data-aos="fade-up" data-aos-delay="200">
+                    <div class="cinema-media-section">
+                        <h3 style="text-align: center; font-size: 2rem; margin-bottom: 50px; color: #ffffff;">
+                            Những khoảnh khắc <span style="color: var(--c-moon);">Chạng Vạng</span> anh yêu thích
+                        </h3>
+
+                        <div class="cinema-media-grid">
+                            
+                            <!-- Media Slot 1: Meadow Scene -->
+                            <div class="media-placeholder" data-aos="fade-up">
+                                <img src="tw5.webp" alt="Meadow Scene" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;" />
+                            </div>
+
+                            <!-- Media Slot 2: Prom Scene -->
+                            <div class="media-placeholder" data-aos="fade-up" data-aos-delay="100">
+                                <img src="tw6.jpg" alt="Prom Scene" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;" />
+                            </div>
+
+                            <!-- Media Slot 3: Midnight Scene -->
+                            <div class="media-placeholder" data-aos="fade-up" data-aos-delay="200">
+                                <img src="tw7.jpg" alt="Midnight Scene" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;" />
+                            </div>
+
+                            <!-- Media Slot 4: Cliff Diving -->
+                            <div class="media-placeholder" data-aos="fade-up" data-aos-delay="300">
+                                <img src="tw8.webp" alt="Cliff Diving" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;" />
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Lời kết với lời hẹn -->
+                <div class="cinema-closing-promise" data-aos="fade-up" data-aos-delay="400">
+                    <p>
+                        Twilight là loạt phim dạy anh về <b>tình yêu dũng cảm</b>. Nó nói rằng không có gì là quá rủi ro khi bạn yêu thương một người chân thành.
+                        <br><br>
+                        Và hôm nay, tương tự như Edward đã lựa chọn Bella, anh cũng muốn lựa chọn <span style="color: var(--t-main); font-weight: 600;">Gia Tuệ</span>.
+                        <br><br>
+                        <i>Vì tình yêu không nên chỉ là một bộ phim hay một lời hứa trên trang web.</i>
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <style>
+            /* --- CSS DESIGN FOR CINEMA TWILIGHT SECTION --- */
+            
+            .cinema-bg-glow {
+                position: absolute;
+                top: 0;
+                right: -20%;
+                width: 60vw;
+                height: 100%;
+                background: radial-gradient(circle, rgba(254, 244, 179, 0.02) 0%, transparent 60%);
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            .cinema-main-grid {
+                display: grid;
+                grid-template-columns: 1.1fr 1fr;
+                gap: 70px;
+                align-items: start;
+            }
+
+            .cinema-subtitle {
+                font-size: 1.7rem;
+                font-weight: 700;
+                color: #ffffff;
+                margin-bottom: 25px;
+                letter-spacing: -0.5px;
+            }
+
+            .cinema-intro-text {
+                font-size: 1.05rem;
+                color: var(--t-muted);
+                line-height: 1.8;
+                margin-bottom: 20px;
+                font-weight: 300;
+                text-align: justify;
+            }
+
+            .cinema-story {
+                font-size: 1.08rem;
+                color: var(--t-muted);
+                line-height: 1.85;
+                margin-bottom: 30px;
+                font-weight: 300;
+                text-align: justify;
+            }
+
+            /* Love Parallel Section */
+            .cinema-love-parallel {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+                margin: 30px 0;
+            }
+
+            .parallel-item {
+                background: rgba(139, 163, 247, 0.05);
+                border: 1px solid rgba(254, 244, 179, 0.15);
+                padding: 25px;
+                border-radius: 16px;
+                transition: all 0.4s ease;
+            }
+
+            .parallel-item:hover {
+                background: rgba(254, 244, 179, 0.08);
+                border-color: rgba(254, 244, 179, 0.3);
+                transform: translateY(-5px);
+            }
+
+            .p-title {
+                font-family: 'Cinzel', serif;
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: #ffffff;
+                margin-bottom: 12px;
+                letter-spacing: 1px;
+            }
+
+            .p-divider {
+                width: 40px;
+                height: 2px;
+                background: var(--c-moon);
+                margin-bottom: 15px;
+                border-radius: 2px;
+            }
+
+            .p-desc {
+                font-size: 0.95rem;
+                color: #cbd5e1;
+                line-height: 1.6;
+                font-weight: 300;
+                font-style: italic;
+            }
+
+            .cinema-philosophy {
+                background: linear-gradient(135deg, rgba(254, 244, 179, 0.03) 0%, rgba(139, 163, 247, 0.03) 100%);
+                border-left: 3px solid var(--c-moon);
+                padding: 25px;
+                border-radius: 0 16px 16px 0;
+                font-size: 1.08rem;
+                color: #e2e8f0;
+                line-height: 1.8;
+                font-weight: 300;
+            }
+
+            /* Poster Gallery */
+            .cinema-poster-gallery {
+                perspective: 1000px;
+            }
+
+            .poster-stack {
+                position: relative;
+                height: 450px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                perspective: 1200px;
+            }
+
+            .poster-card {
+                position: absolute;
+                width: 220px;
+                height: 320px;
+                border-radius: 16px;
+                overflow: hidden;
+                border: 2px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+                cursor: pointer;
+                transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+                background: #0f1324;
+            }
+
+            .poster-card:hover {
+                transform: translateY(-15px) !important;
+                box-shadow: 0 30px 60px rgba(254, 244, 179, 0.15);
+                border-color: var(--c-moon);
+                z-index: 100 !important;
+            }
+
+            .poster-card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                filter: brightness(0.8) contrast(1.1);
+                transition: all 0.5s ease;
+            }
+
+            .poster-card:hover img {
+                filter: brightness(1) contrast(1.2);
+            }
+
+            .poster-label {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                padding: 15px 12px 12px 12px;
+                background: linear-gradient(to top, #03040b, transparent);
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .film-year {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.7rem;
+                color: var(--c-moon);
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+
+            .film-title {
+                font-family: 'Playfair Display', serif;
+                font-size: 1.4rem;
+                font-weight: 700;
+                color: #ffffff;
+                line-height: 1.1;
+            }
+
+            .poster-highlight-text {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                background: rgba(254, 244, 179, 0.15);
+                color: var(--c-moon);
+                padding: 5px 12px;
+                border-radius: 50px;
+                font-size: 0.65rem;
+                letter-spacing: 1px;
+                font-family: 'JetBrains Mono', monospace;
+                text-transform: uppercase;
+                border: 1px solid rgba(254, 244, 179, 0.3);
+            }
+
+            .gallery-note {
+                text-align: center;
+                margin-top: 35px;
+                font-size: 0.9rem;
+                color: var(--t-muted);
+                font-style: italic;
+                display: flex;
+                justify-content: center;
+                gap: 8px;
+                align-items: center;
+            }
+
+            /* Cinema Media Section */
+            .cinema-media-section {
+                padding: 60px 40px;
+                background: linear-gradient(135deg, rgba(16, 24, 48, 0.5) 0%, rgba(26, 37, 66, 0.3) 100%);
+                border: 1px solid var(--glass-border);
+                border-radius: 28px;
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+            }
+
+            .cinema-media-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 30px;
+            }
+
+            .media-placeholder {
+                aspect-ratio: 3 / 4;
+                border: 2px dashed rgba(254, 244, 179, 0.2);
+                border-radius: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(254, 244, 179, 0.02);
+                transition: all 0.4s ease;
+                cursor: pointer;
+            }
+
+            .media-placeholder:hover {
+                border-color: var(--c-moon);
+                background: rgba(254, 244, 179, 0.05);
+                transform: scale(1.05);
+            }
+
+            .placeholder-content {
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                color: var(--t-muted);
+            }
+
+            .placeholder-content i {
+                font-size: 3rem;
+                color: var(--c-moon);
+                opacity: 0.4;
+            }
+
+            .placeholder-content p {
+                font-size: 1.05rem;
+                font-weight: 600;
+                color: #cbd5e1;
+            }
+
+            .placeholder-small {
+                font-size: 0.8rem;
+                opacity: 0.6;
+                font-style: italic;
+            }
+
+            /* Closing Promise */
+            .cinema-closing-promise {
+                margin-top: 70px;
+                text-align: center;
+                background: linear-gradient(135deg, rgba(254, 244, 179, 0.05) 0%, rgba(139, 163, 247, 0.05) 100%);
+                padding: 40px;
+                border-radius: 20px;
+                border: 1px solid rgba(254, 244, 179, 0.1);
+            }
+
+            .cinema-closing-promise p {
+                font-size: 1.15rem;
+                color: var(--t-muted);
+                line-height: 1.9;
+                font-weight: 300;
+                max-width: 700px;
+                margin: 0 auto;
+            }
+
+            @media (max-width: 968px) {
+                .cinema-main-grid {
+                    grid-template-columns: 1fr;
+                    gap: 50px;
+                }
+                .cinema-love-parallel {
+                    grid-template-columns: 1fr;
+                }
+                .poster-stack {
+                    height: 350px;
+                }
+                .poster-card {
+                    width: 180px;
+                    height: 260px;
+                }
+            }
+        </style>
+
+        <section id="travel-diary" class="section-pad" style="position: relative; z-index: 2;">
+            
+            <div class="twilight-world-map"></div>
+
+            <div class="container">
+                
+                <div style="text-align: center; margin-bottom: 90px;" data-aos="fade-up">
+                    <div class="tag" style="border-color: rgba(139, 163, 247, 0.3); color: var(--c-accent); background: rgba(139, 163, 247, 0.05); margin: 0 auto 20px auto;">
+                        <i class="fas fa-plane-departure"></i>
+                        <span>Wanderlust</span>
+                    </div>
+                    <h2 class="coder-main-heading">
+                        Đi để trải nghiệm,<br>
+                        <span style="font-family: 'Playfair Display', serif; font-style: italic; color: var(--t-muted); font-size: 2.2rem;">Và đi để nhớ.</span>
+                    </h2>
+                    <p style="color: var(--t-muted); max-width: 600px; margin: 15px auto 0; font-size: 1.05rem; font-weight: 300;">
+                        Dù là một người hướng nội thích sự an toàn của căn nhà, nhưng tâm hồn anh luôn khao khát những chuyến đi. Mỗi vùng đất đi qua đều để lại một mảnh ghép ký ức không thể phai mờ.
+                    </p>
+                </div>
+
+                <div class="twilight-timeline">
+                    
+                    <div class="timeline-center-line"></div>
+
+                    <div class="tl-row tl-left" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="tl-dot"></div>
+                        <div class="tl-content-box">
+                            <div class="tl-visual">
+                                <div class="polaroid-dusk">
+                                    <img src="thai.jpg" alt="Thailand 2019" />
+                                    <div class="polaroid-caption">Bangkok, 2019</div>
+                                </div>
+                            </div>
+                            <div class="tl-text">
+                                <div class="tl-year">2019</div>
+                                <h3 class="tl-title">Thái Lan: Lần Đầu Xuất Ngoại.</h3>
+                                <p class="tl-desc">
+                                    Chuyến đi năm lớp 9 cùng mẹ và chị họ, mang theo một chút nỗi buồn của năm cũ. Đây là lần đầu anh được mở mang tầm mắt ở một đất nước mới.
+                                </p>
+                                <div class="tl-memory">
+                                    <h4><i class="fas fa-bookmark"></i> Ký ức khó quên:</h4>
+                                    <ul>
+                                        <li>Chuẩn bị đồ từ A-Z, ra tới sân bay mới nhớ... <b>quên cục sạc</b>.</li>
+                                        <li>Chị họ ngủ mơ gặp ma, báo hại ba người phải ngủ chung giường.</li>
+                                        <li><b>Ẩm thực:</b> Vừa chua vừa cay, cực kỳ hợp gu (dù nó là lý do anh bị đau dạ dày đến giờ).</li>
+                                    </ul>
+                                </div>
+                                <p class="tl-quote">"Không biết là Tuệ có thích đi Thái không?"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tl-row tl-right" data-aos="fade-left" data-aos-duration="1000">
+                        <div class="tl-dot"></div>
+                        <div class="tl-content-box">
+                            <div class="tl-visual">
+                                <div class="polaroid-dusk rotate-right">
+                                    <img src="singapore.jpg" alt="Singapore 2020" />
+                                    <div class="polaroid-caption">Marina Bay, 2020</div>
+                                </div>
+                            </div>
+                            <div class="tl-text">
+                                <div class="tl-year" style="color: #38bdf8;">Tết 2020</div>
+                                <h3 class="tl-title">Singapore: Mùa Covid.</h3>
+                                <p class="tl-desc">
+                                    Chắc ai cũng nhớ cái Tết năm ấy. Hành trang du lịch của anh ngoài quần áo ra thì chứa nguyên một mớ khẩu trang.
+                                </p>
+                                <div class="tl-memory">
+                                    <h4><i class="fas fa-city"></i> Ấn tượng:</h4>
+                                    <p>Đường phố sạch vãi chưởng, không một tí rác, giơ máy lên là có ảnh đẹp. Nhưng thú thật, so về độ "vui", anh vẫn thích Thái Lan hơn.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tl-row tl-left" data-aos="fade-right" data-aos-duration="1000">
+                        <div class="tl-dot"></div>
+                        <div class="tl-content-box">
+                            <div class="tl-visual">
+                                <div class="polaroid-dusk">
+                                    <img src="hn.jpg" alt="Hanoi 2022" />
+                                    <div class="polaroid-caption">Sapa landscape</div>
+                                </div>
+                            </div>
+                            <div class="tl-text">
+                                <div class="tl-year" style="color: #34d399;">2022</div>
+                                <h3 class="tl-title">Hà Nội & Sapa: Trạm Chữa Lành.</h3>
+                                <p class="tl-desc">
+                                    Chuyến đi thư giãn đầu óc trước kỳ thi THPT. Anh cực kỳ mê cái cảnh quan và không khí se lạnh của núi rừng nơi đây.
+                                </p>
+                                <div class="tl-memory" style="border-color: #fb7185;">
+                                    <h4 style="color: #fb7185;"><i class="fas fa-heart"></i> Một thoáng mộng mơ:</h4>
+                                    <p>Sapa bình yên đến mức anh từng trộm nghĩ: <i>"Nếu có cơ hội, anh muốn làm đám cưới ở đây luôn."</i></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tl-row tl-right" data-aos="fade-left" data-aos-duration="1000">
+                        <div class="tl-dot"></div>
+                        <div class="tl-content-box">
+                            <div class="tl-visual">
+                                <div class="polaroid-dusk rotate-right">
+                                    <img src="qb.jpg" alt="Hue & Quang Binh" />
+                                    <div class="polaroid-caption">Uni Trips</div>
+                                </div>
+                            </div>
+                            <div class="tl-text">
+                                <div class="tl-year" style="color: #a78bfa;">2024 - 2025</div>
+                                <h3 class="tl-title">Huế & Quảng Bình.</h3>
+                                <p class="tl-desc">
+                                    Những chuyến đi thanh xuân cùng lớp Đại học. Từ ẩm thực Cố đô đến những hang động hùng vĩ. Mọi thứ đều tuyệt vời khi có bạn bè đồng hành.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tl-special-station" data-aos="zoom-in" data-aos-duration="1500" data-aos-offset="150">
+                        
+                        <div class="boarding-pass-wrapper">
+                            <div class="boarding-pass">
+                                
+                                <div class="bp-left">
+                                    <div class="bp-header">
+                                        <span>TWILIGHT AIRLINES</span>
+                                        <i class="fas fa-plane"></i>
+                                    </div>
+                                    <div class="bp-route">
+                                        <div class="route-city">
+                                            <h1>DAD</h1>
+                                            <span>Da Nang</span>
+                                        </div>
+                                        <div class="route-plane"><i class="fas fa-plane"></i></div>
+                                        <div class="route-city">
+                                            <h1>DLI</h1>
+                                            <span>Da Lat</span>
+                                        </div>
+                                    </div>
+                                    <div class="bp-details">
+                                        <div class="bp-item">
+                                            <span class="bp-label">PASSENGER</span>
+                                            <span class="bp-value">WILL & GIA TUE (?)</span>
+                                        </div>
+                                        <div class="bp-item">
+                                            <span class="bp-label">DATE</span>
+                                            <span class="bp-value">2026</span>
+                                        </div>
+                                        <div class="bp-item">
+                                            <span class="bp-label">CLASS</span>
+                                            <span class="bp-value">FIRST LOVE</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bp-right">
+                                    <div class="bp-barcode">CODE</div>
+                                    <div class="bp-seat">
+                                        <span class="bp-label">SEAT</span>
+                                        <span class="bp-value-large">1A & 1B</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dream-trip-content">
+                            <h3 class="dream-trip-title">Next Station: Đà Lạt?</h3>
+                            <p class="dream-trip-desc">
+                                Có một nơi anh muốn đi từ lâu lắm rồi nhưng cứ lỡ hẹn mãi. Đà Lạt. 
+                                <br>Thật sự rất muốn làm một chuyến lên đó trong năm nay.
+                            </p>
+                            <div class="dream-trip-cta">
+                                "Sẽ vui biết mấy nếu chuyến đi ấy có thêm một người đồng hành."
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <style>
+            /* --- CSS DESIGN FOR PART 9 (TRAVEL TIMELINE) --- */
+            
+            .twilight-world-map {
+                position: absolute;
+                inset: 0;
+                background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg');
+                background-size: cover;
+                background-position: center;
+                opacity: 0.02;
+                filter: invert(1);
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .twilight-timeline {
+                position: relative;
+                padding: 40px 0 100px 0;
+            }
+
+            /* Trục giữa */
+            .timeline-center-line {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                background: linear-gradient(to bottom, transparent, var(--c-accent), transparent);
+                transform: translateX(-50%);
+                box-shadow: 0 0 15px var(--c-accent-glow);
+                z-index: 1;
+            }
+
+            .tl-row {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 120px;
+                position: relative;
+                z-index: 2;
+            }
+
+            /* Chấm tròn mốc thời gian */
+            .tl-dot {
+                position: absolute;
+                left: 50%;
+                width: 18px;
+                height: 18px;
+                background: var(--c-void);
+                border: 3px solid var(--c-accent);
+                border-radius: 50%;
+                transform: translateX(-50%);
+                z-index: 5;
+                box-shadow: 0 0 15px var(--c-accent-glow);
+            }
+
+            .tl-content-box {
+                width: 46%;
+                display: flex;
+                gap: 40px;
+                align-items: center;
+            }
+
+            /* Layout Trái Phải */
+            .tl-left { justify-content: flex-start; }
+            .tl-left .tl-content-box { flex-direction: row; margin-left: auto; margin-right: 50%; padding-right: 60px; }
+            
+            .tl-right { justify-content: flex-end; }
+            .tl-right .tl-content-box { flex-direction: row-reverse; margin-left: 50%; margin-right: auto; padding-left: 60px; text-align: right; }
+            .tl-right .tl-memory { text-align: left; } /* Vẫn giữ chữ trong box canh trái */
+
+            /* Polaroid Visual */
+            .tl-visual { width: 45%; flex-shrink: 0; }
+            
+            .polaroid-dusk {
+                background: #e2e8f0;
+                padding: 12px 12px 40px 12px;
+                transform: rotate(-3deg);
+                box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+                transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+                border-radius: 4px;
+            }
+            
+            .polaroid-dusk:hover { transform: rotate(0) scale(1.08); z-index: 10; }
+            .rotate-right { transform: rotate(3deg); }
+            
+            .polaroid-dusk img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+            
+            .polaroid-caption {
+                color: #334155;
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.8rem;
+                text-align: center;
+                margin-top: 15px;
+                font-weight: 600;
+            }
+
+            /* Text Content */
+            .tl-text { width: 55%; }
+            
+            .tl-year {
+                font-family: 'JetBrains Mono', monospace;
+                color: var(--c-moon);
+                font-weight: 700;
+                font-size: 1.1rem;
+                margin-bottom: 10px;
+                letter-spacing: 1px;
+            }
+            
+            .tl-title {
+                font-size: 1.6rem;
+                font-weight: 700;
+                color: #fff;
+                margin-bottom: 15px;
+                line-height: 1.3;
+            }
+            
+            .tl-desc {
+                font-size: 0.95rem;
+                color: var(--t-muted);
+                line-height: 1.7;
+                margin-bottom: 20px;
+                font-weight: 300;
+            }
+
+            .tl-memory {
+                background: rgba(139, 163, 247, 0.05);
+                border-left: 3px solid var(--c-accent);
+                padding: 15px 20px;
+                border-radius: 0 12px 12px 0;
+                font-size: 0.9rem;
+                color: #cbd5e1;
+            }
+            
+            .tl-memory h4 { color: var(--c-accent); margin-bottom: 10px; font-size: 0.95rem; }
+            .tl-memory ul { padding-left: 20px; margin: 0; }
+            .tl-memory li { margin-bottom: 8px; line-height: 1.5; }
+            
+            .tl-quote {
+                font-style: italic;
+                color: #64748b;
+                font-size: 0.85rem;
+                margin-top: 15px;
+            }
+
+            /* --- BOARDING PASS (DALAT DREAM) --- */
+            .tl-special-station {
+                margin-top: 180px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 45px;
+                position: relative;
+                z-index: 5;
+            }
+
+            .boarding-pass-wrapper {
+                perspective: 1200px;
+            }
+
+            .boarding-pass {
+                display: flex;
+                width: 650px;
+                height: 220px;
+                background: #f8fafc;
+                border-radius: 16px;
+                overflow: hidden;
+                box-shadow: 0 25px 50px rgba(0,0,0,0.8), 0 0 30px var(--c-accent-glow);
+                transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+                position: relative;
+            }
+
+            .boarding-pass:hover {
+                transform: rotateX(8deg) translateY(-10px);
+            }
+
+            /* Rãnh xé vé */
+            .boarding-pass::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 170px;
+                width: 2px;
+                height: 100%;
+                border-left: 2px dashed #94a3b8;
+            }
+            
+            .boarding-pass::before {
+                content: '';
+                position: absolute;
+                top: -12px;
+                right: 159px;
+                width: 24px;
+                height: 24px;
+                background: var(--c-void);
+                border-radius: 50%;
+                z-index: 2;
+            }
+
+            .bp-left {
+                flex: 1;
+                padding: 25px 35px;
+                background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+                color: #ffffff;
+            }
+
+            .bp-header {
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+                color: var(--t-muted);
+                margin-bottom: 20px;
+            }
+
+            .bp-route {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 35px;
+            }
+
+            .route-city h1 {
+                font-size: 2.5rem;
+                font-weight: 900;
+                line-height: 1;
+                color: #ffffff;
+            }
+            .route-city span { font-size: 0.8rem; color: var(--c-accent); text-transform: uppercase; letter-spacing: 1px;}
+            
+            .route-plane i { font-size: 1.5rem; color: var(--t-muted); transform: rotate(45deg); opacity: 0.6; }
+
+            .bp-details {
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .bp-item { display: flex; flex-direction: column; gap: 4px; }
+            .bp-label { font-size: 0.65rem; color: #64748b; letter-spacing: 1px; }
+            .bp-value { font-size: 0.95rem; font-weight: 700; color: #f8fafc; font-family: 'JetBrains Mono', monospace;}
+
+            .bp-right {
+                width: 170px;
+                background: #f8fafc;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 25px;
+            }
+
+            .bp-barcode {
+                font-family: 'Libre Barcode 39', cursive;
+                font-size: 3rem;
+                color: #334155;
+                transform: rotate(90deg);
+                margin-bottom: 30px;
+                opacity: 0.8;
+            }
+
+            .bp-seat { text-align: center; }
+            .bp-value-large { display: block; font-size: 1.6rem; font-weight: 900; color: #0f172a; margin-top: 5px; font-family: 'JetBrains Mono', monospace;}
+
+            .dream-trip-content { text-align: center; max-width: 650px; }
+            .dream-trip-title { font-size: 2.2rem; font-weight: 700; color: var(--t-main); margin-bottom: 15px; }
+            .dream-trip-desc { font-size: 1.05rem; color: var(--t-muted); line-height: 1.6; margin-bottom: 25px; font-weight: 300;}
+            .dream-trip-cta {
+                font-size: 1.2rem;
+                font-weight: 600;
+                font-style: italic;
+                background: linear-gradient(135deg, #ffffff, var(--c-accent));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            /* Responsive */
+            @media (max-width: 968px) {
+                .timeline-center-line { left: 30px; }
+                .tl-dot { left: 30px; }
+                
+                .tl-row { flex-direction: column; width: 100%; margin-bottom: 80px; }
+                .tl-content-box { width: 100%; flex-direction: column !important; padding: 0 0 0 65px !important; text-align: left !important; gap: 25px; }
+                .tl-visual, .tl-text { width: 100%; }
+                
+                .polaroid-dusk { width: 260px; transform: rotate(0) !important; }
+                .tl-memory { text-align: left !important; }
+
+                .boarding-pass { width: 100%; max-width: 400px; height: auto; flex-direction: column; }
+                .boarding-pass::after, .boarding-pass::before { display: none; }
+                
+                .bp-right { width: 100%; border-left: none; border-top: 2px dashed #94a3b8; flex-direction: row; justify-content: space-between; padding: 20px 30px; }
+                .bp-barcode { transform: rotate(0); margin: 0; font-size: 2.5rem; }
+            }
+        </style>
+        <!-- ========================================== -->
+        <!-- 17. PHẦN 10: THE FINAL PROMISE & FOOTER    -->
+        <!-- ========================================== -->
+        <section id="final-promise" class="section-pad" style="position: relative; z-index: 2; text-align: center; min-height: 80vh; display: flex; flex-direction: column; justify-content: center;">
+            
+            <!-- Hiệu ứng hào quang hội tụ -->
+            <div class="final-glow-center"></div>
+
+            <div class="container" style="position: relative; z-index: 2;">
+                
+                <div data-aos="zoom-in" data-aos-duration="1500">
+                    
+                    <!-- Icon máy bay giấy -->
+                    <div class="paper-plane-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+
+                    <h2 class="final-heading">
+                        Từ <span style="color: var(--c-accent); font-family: 'JetBrains Mono', monospace;">URL</span> 
+                        đến <span style="color: var(--c-moon); font-family: 'Cinzel', serif;">IRL</span> (In Real Life).
+                    </h2>
+
+                    <p class="final-desc">
+                        Trang web này có thể code dài vô tận, nhưng anh hy vọng câu chuyện của chúng ta sẽ không dừng lại ở những dòng chữ trên màn hình.
+                        <br><br>
+                        Anh rất muốn có cơ hội được gặp Gia Tuệ ngoài đời, để được nghe giọng nói của em, và... để xem cái vé đi Đà Lạt kia có cơ hội thành hiện thực không nhé ^^
+                    </p>
+
+                    <!-- Nút Kêu Gọi Hành Động (CTA) -->
+                    <div class="action-buttons">
+                        
+                        <!-- Thay link Messenger/Zalo của bạn vào thẻ href bên dưới -->
+                        <a href="https://m.me/tranhoangquan" target="_blank" class="btn-primary-action">
+                            <i class="fab fa-facebook-messenger"></i>
+                            <span>Nhắn tin cho Will</span>
+                        </a>
+
+                        <!-- Nút Gọi Điện (Demo) -->
+                        <button class="btn-secondary-action" onclick="alert('Số điện thoại của anh: 0367084077\\n\\nNhắn tin cho anh trước kẻo anh đang code, không nghe máy nha! 💙')">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Gọi cho anh</span>
+                        </button>
+
+                    </div>
+                    
+                    <p class="waiting-text">
+                        ( Anh đợi tin nhắn của em đó. Đừng để anh đợi lâu quá nha! )
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER TỔNG -->
+        <footer class="twilight-footer">
+            <div class="footer-divider"></div>
+            <div class="footer-content">
+                <div class="footer-logo">Will<span style="color: var(--c-accent);">.dev</span></div>
+                <div class="footer-text">
+                    Designed & Coded with <i class="fas fa-heart heartbeat-icon"></i> under the twilight sky.
+                    <br>
+                    Exclusively for <b>Gia Tue</b>.
+                </div>
+                <div class="footer-copyright">
+                    © 2026 Will's Heart Inc. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+    </main> <!-- ĐÓNG THẺ MAIN-CONTENT -->
+
+    <!-- ========================================== -->
+    <!-- 18. FLOATING MUSIC CONTROL                 -->
+    <!-- ========================================== -->
+    <div class="music-float-btn" id="music-toggle-btn" onclick="toggleMusic()">
+        <div class="music-waves" id="music-waves">
+            <span></span><span></span><span></span>
+        </div>
+        <i class="fas fa-volume-up" id="music-icon"></i>
+    </div>
+
+    <!-- STYLE CHO PHẦN CUỐI -->
+    <style>
+        /* --- FINAL PROMISE STYLES --- */
+        .final-glow-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(139, 163, 247, 0.05) 0%, transparent 60%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .paper-plane-icon {
+            font-size: 4.5rem;
+            color: var(--t-main);
+            margin-bottom: 30px;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+            animation: floatPlane 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatPlane {
+            0% { transform: translateY(0) rotate(0); }
+            100% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .final-heading {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: -1px;
+        }
+
+        .final-desc {
+            font-size: 1.15rem;
+            color: var(--t-muted);
+            max-width: 700px;
+            margin: 0 auto 50px auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-action {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: var(--c-accent);
+            color: var(--c-void);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px var(--c-accent-glow);
+        }
+
+        .btn-primary-action:hover {
+            transform: translateY(-5px);
+            background: #a5bdfc;
+            box-shadow: 0 15px 35px rgba(165, 189, 252, 0.6);
+        }
+
+        .btn-secondary-action {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            background: transparent;
+            color: var(--t-main);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            outline: none;
+        }
+
+        .btn-secondary-action:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--t-main);
+            transform: translateY(-5px);
+        }
+
+        .waiting-text {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: var(--t-muted);
+            opacity: 0.6;
+            font-style: italic;
+        }
+
+        /* --- FOOTER STYLES --- */
+        .twilight-footer {
+            padding: 20px 0 40px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+            margin-bottom: 40px;
+        }
+
+        .footer-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-text {
+            font-size: 0.95rem;
+            color: var(--t-muted);
+            line-height: 1.6;
+        }
+
+        .heartbeat-icon {
+            color: #fb7185;
+            animation: heartBeat 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.3); }
+            60% { transform: scale(1); }
+        }
+
+        .footer-copyright {
+            font-size: 0.8rem;
+            color: #475569;
+            margin-top: 10px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* --- MUSIC BUTTON STYLES --- */
+        .music-float-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--c-accent);
+            cursor: pointer;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 9999;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            /* Sẽ hiện ra khi trang web chính được unlock */
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px);
+        }
+
+        .music-float-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .music-float-btn:hover {
+            background: rgba(139, 163, 247, 0.15);
+            transform: scale(1.1);
+        }
+
+        .music-waves {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .music-waves span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--c-accent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: musicPulse 2s infinite ease-out;
+        }
+
+        .music-waves span:nth-child(2) { animation-delay: 0.6s; }
+        .music-waves span:nth-child(3) { animation-delay: 1.2s; }
+
+        @keyframes musicPulse {
+            0% { width: 100%; height: 100%; opacity: 0.8; }
+            100% { width: 250%; height: 250%; opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .final-heading { font-size: 2.8rem; }
+            .music-float-btn { bottom: 20px; right: 20px; }
+        }
+
+        /* ========================================== */
+        /* MOBILE RESPONSIVE OPTIMIZATION            */
+        /* ========================================== */
+        
+        @media (max-width: 768px) {
+            /* ===== CONTAINER & GENERAL ===== */
+            .container { padding: 0 15px; }
+            .section-pad { padding: 40px 0; }
+            
+            /* ===== HERO SECTION ===== */
+            .hero-title { font-size: 2.8rem; line-height: 1.25; }
+            .hero-description { font-size: 1rem; line-height: 1.6; }
+            .scroll-indicator-mouse { display: none; }
+            
+            /* ===== NAVBAR ===== */
+            .nav-links { gap: 20px; }
+            .nav-item { font-size: 0.85rem; }
+            .nav-status { display: none; }
+            
+            /* ===== HEADINGS ===== */
+            .coder-main-heading { font-size: 2rem; line-height: 1.3; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.4rem; }
+            
+            /* ===== TEXT ===== */
+            p { word-wrap: break-word; overflow-wrap: break-word; }
+            .coder-biography-text p { font-size: 0.95rem; }
+            
+            /* ===== GRID LAYOUTS ===== */
+            .coder-grid-layout { grid-template-columns: 1fr; gap: 40px; }
+            .cinema-main-grid { grid-template-columns: 1fr; gap: 40px; }
+            .energy-grid-layout { grid-template-columns: 1fr; gap: 40px; }
+            .soul-grid { grid-template-columns: 1fr; gap: 40px; }
+            .kitchen-intro-grid { grid-template-columns: 1fr; gap: 35px; }
+            
+            /* ===== BENTO GRID ===== */
+            .bento-grid-container { grid-template-columns: 1fr; gap: 15px; }
+            .bento-card { padding: 20px; }
+            .bento-span-2, .bento-tall { grid-column: span 1; grid-row: span 1; }
+            .bento-title { font-size: 1.3rem; }
+            
+            /* ===== IDE WINDOW ===== */
+            .ide-window { 
+                transform: none; 
+                border-radius: 12px;
+                padding: 15px 0;
+                min-height: 250px;
+            }
+            .ide-top-bar { padding: 10px 15px; }
+            .ide-editor-body { padding: 15px 0; }
+            .ide-code-display { font-size: 0.7rem; line-height: 1.4; }
+            .ide-line-numbers { font-size: 0.7rem; padding-right: 10px; }
+            
+            /* ===== BUTTONS ===== */
+            .btn-primary-action, .btn-secondary-action {
+                padding: 14px 32px;
+                font-size: 0.95rem;
+                width: auto;
+                min-width: 150px;
+            }
+            .action-buttons { flex-direction: column; align-items: center; }
+            
+            /* ===== CARDS ===== */
+            .kitchen-dream-card { padding: 25px; }
+            .vision-board-card { padding: 25px; }
+            .kitchen-dream-card:hover { transform: none; }
+            
+            /* ===== KITCHEN SECTION ===== */
+            .kitchen-sub-title { font-size: 1.5rem; }
+            .kitchen-paragraph p { font-size: 0.95rem; text-align: left; }
+            
+            /* ===== FOOD SLIDER ===== */
+            .food-slide-item { 
+                width: 260px; 
+                height: 360px;
+                filter: blur(0) brightness(1);
+                opacity: 1;
+                transform: scale(1);
+            }
+            .swiper-slide-active { 
+                filter: blur(0) brightness(1);
+                opacity: 1;
+                transform: scale(1);
+            }
+            .food-slide-overlay { padding: 25px 18px 18px; }
+            .food-slide-name { font-size: 1.1rem; }
+            .food-slide-desc { font-size: 0.8rem; }
+            
+            /* ===== CINEMA SECTION ===== */
+            .cinema-subtitle { font-size: 1.5rem; }
+            .cinema-intro-text { font-size: 0.95rem; }
+            .cinema-love-parallel { grid-template-columns: 1fr; gap: 20px; }
+            .parallel-item { padding: 18px; }
+            .parallel-item:hover { transform: none; }
+            
+            /* ===== POSTER CARDS ===== */
+            .poster-stack { height: 300px; }
+            .poster-card { 
+                width: 180px; 
+                height: 270px;
+                transform: rotate(-2deg) scale(0.9);
+            }
+            .poster-card:hover { transform: rotate(0) scale(1.05); }
+            .film-title { font-size: 1.2rem; }
+            
+            /* ===== MEDIA PLACEHOLDERS ===== */
+            .cinema-media-grid { grid-template-columns: 1fr 1fr; gap: 15px; }
+            .media-placeholder { aspect-ratio: 4 / 3; }
+            
+            /* ===== SOUL CONNECTION ===== */
+            .soul-visualizer { height: 300px; }
+            .soul-orb { width: 100px; height: 100px; }
+            .sr-1 { width: 160px; height: 160px; }
+            .sr-2 { width: 240px; height: 240px; }
+            .sr-3 { width: 320px; height: 320px; }
+            .promise-list { gap: 12px; }
+            
+            /* ===== ENERGY/VISION SECTION ===== */
+            .player-profile-card { height: 450px; }
+            .player-name { font-size: 2rem; }
+            .player-bio { font-size: 0.9rem; }
+            .vision-quote { font-size: 1.6rem; line-height: 1.4; }
+            
+            /* ===== TIMELINE ===== */
+            .timeline-center-line { left: 20px; }
+            .tl-dot { left: 20px; }
+            .tl-row { margin-bottom: 70px; flex-direction: column; }
+            .tl-left, .tl-right { justify-content: flex-start; }
+            .tl-content-box { 
+                width: 100%; 
+                flex-direction: column;
+                padding: 0 0 0 50px;
+                text-align: left;
+                gap: 20px;
+            }
+            .tl-right .tl-content-box { text-align: left; }
+            .tl-right .tl-memory { text-align: left; }
+            .tl-visual { width: 100%; }
+            .tl-text { width: 100%; }
+            .polaroid-dusk { 
+                width: 100%; 
+                max-width: 250px; 
+                transform: rotate(0);
+                margin: 0 auto;
+            }
+            .rotate-right { transform: rotate(0); }
+            .polaroid-dusk:hover { transform: scale(1.02); }
+            
+            /* ===== BOARDING PASS ===== */
+            .boarding-pass { 
+                width: 100%;
+                max-width: 400px;
+                height: auto;
+                flex-direction: column;
+            }
+            .boarding-pass::after,
+            .boarding-pass::before { display: none; }
+            .bp-left { padding: 20px; }
+            .bp-right { 
+                width: 100%; 
+                border-top: 2px dashed #94a3b8;
+                border-left: none;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 15px 20px;
+            }
+            .bp-barcode { font-size: 2rem; transform: rotate(0); margin: 0; }
+            .bp-route { justify-content: space-around; }
+            
+            /* ===== FINAL SECTION ===== */
+            .final-heading { font-size: 2.2rem; line-height: 1.3; }
+            .final-desc { font-size: 0.95rem; line-height: 1.6; }
+            
+            /* ===== MUSIC BUTTON ===== */
+            .music-float-btn { bottom: 20px; right: 20px; width: 45px; height: 45px; }
+            
+            /* ===== TAGS & BADGES ===== */
+            .tag { font-size: 0.75rem; padding: 6px 14px; }
+            
+            /* ===== REMOVE HOVER EFFECTS ON MOBILE ===== */
+            .bento-card:hover { transform: none; }
+            .kitchen-dream-card:hover { transform: none; }
+            .vision-board-card:hover { transform: none; }
+            .tl-memory { text-align: left; }
+        }
+        
+        @media (max-width: 480px) {
+            /* ===== EXTRA SMALL PHONES ===== */
+            .container { padding: 0 12px; }
+            .section-pad { padding: 30px 0; }
+            
+            /* ===== HERO ===== */
+            .hero-title { font-size: 2.2rem; }
+            .hero-description { font-size: 0.9rem; }
+            
+            /* ===== HEADINGS ===== */
+            .coder-main-heading { font-size: 1.6rem; }
+            h2 { font-size: 1.5rem; }
+            h3 { font-size: 1.2rem; }
+            
+            /* ===== CINEMA MEDIA GRID ===== */
+            .cinema-media-grid { grid-template-columns: 1fr; gap: 12px; }
+            
+            /* ===== FINAL ===== */
+            .final-heading { font-size: 1.8rem; }
+            .action-buttons { gap: 10px; }
+            
+            /* ===== POSTER STACK ===== */
+            .poster-stack { height: 250px; }
+            .poster-card { width: 160px; height: 240px; }
+        }
+    </style>
+
+    <script>
+        // Logic Bật/Tắt Nhạc
+        function toggleMusic() {
+            const audio = document.getElementById('global-audio');
+            const icon = document.getElementById('music-icon');
+            const waves = document.getElementById('music-waves');
+
+            if (audio.paused) {
+                audio.play();
+                icon.className = 'fas fa-volume-up';
+                waves.style.display = 'block';
+            } else {
+                audio.pause();
+                icon.className = 'fas fa-volume-mute';
+                waves.style.display = 'none';
+            }
+        }
+
+        // Hiện nút nhạc sau khi màn hình gate mở ra
+        // Lắng nghe class thay đổi trên main-content
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.target.style.opacity === '1') {
+                    setTimeout(() => {
+                        document.getElementById('music-toggle-btn').classList.add('visible');
+                    }, 1000);
+                }
+            });
+        });
+
+        const mainContentNode = document.getElementById('main-content');
+        if (mainContentNode) {
+            observer.observe(mainContentNode, { attributes: true, attributeFilter: ['style'] });
+        }
+    </script>
+
+    <!-- KẾT THÚC IMPORT THƯ VIỆN BỔ SUNG (NẾU CẦN) -->
+    <!-- (AOS và Swiper JS đã được load via CDN ở header nếu bạn đưa lên thẻ head, 
+         nhưng để chạy được cần có link script ở cuối body) -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+</body>
+</html>
